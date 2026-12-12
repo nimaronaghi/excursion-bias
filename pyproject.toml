@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excursion-bias"
+version = "1.0.0"
+description = "Conditional Monte Carlo for Lagrangian first-crossing responses"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2"]
+authors = [{name = "Nima Ronaghi"}]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8,<4"]
+dev = ["ruff==0.17.7"]
+
+[project.scripts]
+excursion-bias = "excursion_bias.simulate:main"
+
+[project.urls]
+Repository = "https://github.com/nimaronaghi/excursion-bias"
+
+[tool.setuptools]
+packages = ["excursion_bias"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+
+[tool.ruff.lint]
+allowed-confusables = ["−", "–", "’"]
+select = ["E4", "E7", "E9", "F", "B", "I", "C4", "RUF"]
+ignore = ["B905"]
