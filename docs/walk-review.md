@@ -252,7 +252,13 @@ Let $X_-$ and $X_+$ be the standardized endpoint heights. Their mean $Y=(X_++X_-
 m_h=x\cosh(h/4),\qquad d_h=2x\sinh(h/4)/h.
 ```
 
-The observed upcrossing occurs when $Y$ lies in the interval centered at $m_h$ of positive width $h(V+d_h)_{+}$. For $V_q\sim\mathcal N(0,q)$ put $g_j(d,q)=\mathbb E[(V_q+d)_{+}^j]$. Let $p_Y$ be the density of $Y$. Expanding its integral symmetrically gives
+An observed upcrossing requires $V+d_h>0$. In that case $Y$ must lie in the interval centered at $m_h$ with width $h(V+d_h)$. For $V_q\sim\mathcal N(0,q)$ define the positive-part moments
+
+```math
+g_j(d,q)=\mathbb E\left[\max(0,V_q+d)^j\right].
+```
+
+Let $p_Y$ be the density of $Y$. Expanding its integral symmetrically gives
 
 ```math
 p_{\rm step}=h p_Y(m_h)g_1(d_h,q_h)
