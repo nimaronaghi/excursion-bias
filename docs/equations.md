@@ -160,8 +160,8 @@ For the Hertz density $f_{\rm H}=n_+e^{-\mathcal R}$, let $b_n^+$ denote the res
 
 ```math
 \begin{aligned}
-b_1^{\rm H}&=b_1^++\mathcal R_B,\\
-b_2^{\rm H}&=b_2^++2b_1^+\mathcal R_B\\
+b_1^{\rm Htz}&=b_1^++\mathcal R_B,\\
+b_2^{\rm Htz}&=b_2^++2b_1^+\mathcal R_B\\
 &\quad+\mathcal R_B^2-\mathcal R_{BB}.
 \end{aligned}
 ```

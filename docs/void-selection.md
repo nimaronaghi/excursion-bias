@@ -10,7 +10,7 @@ Three comparisons separate these effects.
 | Both thresholds and the monitored variance range | Change the smoothing covariance | How much does the answer depend on memory? |
 | Covariance and the definition of a crossing | Translate both thresholds together | How strongly does the selected population respond to an overdensity? |
 
-Within each filter, we apply both barrier choices to the same trajectories and keep the bin edges fixed. This lets us [measure the response of the rejected population](voids.md#which-paths-carry-the-curvature) directly. Converting a Lagrangian first-exit fraction into a galaxy void size function requires an additional model.
+We apply both upper thresholds to the same correlated trajectories. This lets us [measure the response of the rejected population](voids.md#which-paths-carry-the-curvature) directly. For Brownian motion we compute both threshold predictions analytically and simulate the collapse veto as a check. Converting a Lagrangian first-exit fraction into a galaxy void size function requires an additional model.
 
 ## 1. Two barriers encode two different decisions
 

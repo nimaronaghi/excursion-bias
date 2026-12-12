@@ -4,7 +4,7 @@
 
 How uncertain is the **magnitude** of the quadratic bias after allowing for missed crossings? We estimate a probability $p=p(0)$ and its second derivative $p''=p''(0)$ under a uniform shift of the density. The quadratic Lagrangian bias is $b_2^{\rm L}=p''/p$. The uncertainty in the denominator matters even when the sign is clear.
 
-We designed this **post hoc sensitivity calculation** after examining the confirmation results. It reuses the same paths. For the three fixed events below, we construct simultaneous intervals for all six population quantities, then divide. The reported intervals allow for continuous monitoring back to zero in the scale-free, real-space top-hat model.
+We designed this **post hoc sensitivity calculation** after examining the original confirmation results. The table here uses those original paths. We subsequently fixed the procedure and [tested it on fresh paths](replication.md). For the three fixed events below, we construct simultaneous intervals for all six population quantities, then divide. The reported intervals allow for continuous monitoring back to zero in the scale-free, real-space top-hat model.
 
 | First-crossing event | Probability $p$ | Curvature $p''$ | Quadratic bias $b_2^{\rm L}$ |
 |---|---:|---:|---:|

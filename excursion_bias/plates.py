@@ -310,12 +310,24 @@ def repeats(root):
     ax.set_ylim(-6, 2)
     ax.set_yticks([-6, -4, -2, 0, 2])
     heading(dist, "b", "Completion density per unit variance")
-    fine = np.linspace(0, 20, 1001)
+    # The plotted points are averages over full unit bins. At small S the
+    # continuous law can be half the bin average even at the bin midpoint.
+    fine = np.linspace(1, 20, 1001)
+    distance = 3 * DEPTH
     dist.plot(
-        (fine[1:] + fine[:-1]) / 2,
-        exact(fine, "repeat")[0] / np.diff(fine),
+        fine,
+        distance * np.exp(-(distance**2) / (2 * fine)) / np.sqrt(2 * np.pi * fine**3),
         color=INK,
-        label=r"Renewal law, $h_{3d}$",
+        label=r"Renewal density, $h_{3d}$",
+    )
+    edges = np.arange(21)
+    dist.hlines(
+        exact(edges, "repeat")[0],
+        edges[:-1] + 0.1,
+        edges[1:] - 0.1,
+        color=VIOLET,
+        linewidth=1.3,
+        label="Brownian bin mean",
     )
     for run, col, marker, title in (
         ("sharp", ORANGE, "s", r"Sharp $k$"),

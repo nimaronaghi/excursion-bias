@@ -27,7 +27,7 @@ The highlighted bin was chosen **after inspecting the initial scan**. A new rand
 
 ## All ten bins
 
-The [main table](../results/main/summary.csv) supplies errors, environmental responses, the sharp-k comparison, numerical diagnostics and the full-precision analytic predictions. Adjacent rows are correlated. Use the [joint covariance](../results/main/covariance.csv) for combinations of bins.
+The [main table](../results/main/summary.csv) supplies errors, environmental responses, the sharp-k comparison, numerical diagnostics and the full-precision analytic predictions. In all ten bins the Rice quadratic response exceeds the measured first-hit value, with differences ranging from +0.133 to +0.221. Only the highlighted bin has opposite signs. The [narrow-bin experiment](diagnostics.md) shows how the location of the zero shifts. Adjacent rows are correlated. Use the [joint covariance](../results/main/covariance.csv) for combinations of bins.
 
 | Variance interval | First-hit probability | Linear response | Quadratic response | Hertz quadratic |
 |---|---:|---:|---:|---:|

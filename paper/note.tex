@@ -73,8 +73,8 @@ With standard normal density $\phi$ and cumulative distribution $\Phi$,
 Hertz multiplies this rate by $\exp[-\int_0^S n_+(s)\,\dd s]$ to model survival.
 The pair-based Stratonovich closure is \refdoc{equations}{described separately} and is not evaluated here. The measured first-hit probability in $(1,1.5]$ is $0.044945$. Counting returns gives $0.046858$, about $4.3\%$ higher. The quadratic response changes from $-0.07475\pm0.00629$ to $+0.14618$.
 
-The bin was selected after inspection. A fresh sample on a linear mesh gave $-0.08244\pm0.01006$.
-Combining a \refdoc{confidence}{finite-sample bound} with the \refdoc{curvature}{monitoring analysis} gives an interval of $[-0.006170,-0.001218]$ for the unnormalized curvature $p''$ in this bin. The calculation covers the halo and both void confirmation targets jointly.
+Rice exceeds the first-hit estimate in all ten bins. Only this bin has opposite signs. We selected it after inspection. A fresh sample on a linear mesh gave $-0.08244\pm0.01006$.
+A \refdoc{replication}{separate replication} gives $-0.08673\pm0.00802$. Its joint interval for the continuum ratio is $[-0.1460,-0.0290]$, including \refdoc{curvature}{monitoring error}. A \refdoc{dense}{dense Cholesky calculation} gives $-0.08450\pm0.02172$ on a coarser grid.
 \finish{\refdoc{notebook}{Barrier derivatives and the bias recurrence}}
 
 \startpage{03\quad CONDITIONAL MONTE CARLO}{Integrating the shared Gaussian shift}
@@ -115,19 +115,19 @@ When $l'=h'$ the partition freezes. All intercepts below the split exited first 
 By $T=20$, the veto removes $7.50\pm0.02\%$ of top-hat candidates versus $30.06\%$ for Brownian motion, consistent with \href{https://arxiv.org/abs/1106.2041}{Paranjape, Lam \& Sheth}. Using \href{https://arxiv.org/abs/1304.6087}{the revised depth $2.717$} raises the accepted top-hat fraction by $3.075\%$ relative to $d=2.81$.
 \finish{\refdoc{void-selection}{Void physics and the threshold convention}}
 
-\startpage{05\quad TWO-BARRIER BIAS}{A sign test for memory in the walk}
+\startpage{05\quad TWO-BARRIER BIAS}{When does cumulative bias change sign?}
 For a Brownian walk the distance to the lower wall becomes $d+\Delta$ under a uniform shift. The width $L=d+c$ is unchanged. The lower flux $f_-$ satisfies the backward heat equation in the starting distance. For the cumulative event $p_-(T)=\Pr(\tau_-\le T,\tau_-<\tau_+)$ this gives
 \[
  p_-(T)\,b_2^{\Lagr}(\le T)
  =\int_0^T\partial_d^2 f_-(s;d,L)\,\dd s=2 f_-(T;d,L)>0.
 \]
-Brownian positivity requires a cumulative horizon starting at zero. The top-hat comparison at 20 establishes no asymptotic sign difference.
+Brownian positivity requires a cumulative horizon starting at zero. In an \refdoc{diagnostics}{extended top-hat scan}, both grid estimates are negative by $T=40$.
 
 \plate{void-response}{5}{\textbf{The upper barrier controls the response.} Rows show the percentage rejected among single-wall candidates, the linear response and the quadratic response. All are cumulative through $T$. The left column uses Brownian theory. The right uses the same residual paths for all thresholds, with pointwise $1.96$-standard-error bands, often narrower than the lines. The lower wall stays at $-2.81$. Adjacent horizons are strongly correlated.}
 
-At $T=20$, lowering $c$ from $1.686$ to $1.06$ changes the top-hat quadratic response from $+0.0358\pm0.0021$ to $-0.0944\pm0.0025$. The extra veto removes $3.55\%$ of all walks, a subset with $b_2^{\Lagr}=1.070\pm0.021$.
+At $T=20$, lowering $c$ from $1.686$ to $1.06$ changes the 637-node estimate from $+0.0358\pm0.0021$ to $-0.0944\pm0.0025$. The extra veto removes $3.55\%$ of all walks, a subset with $b_2^{\Lagr}=1.070\pm0.021$.
 
-A fresh 6,401-node run gives intervals for $p_-''$ of $[0.000612,0.018249]$ and $[-0.040862,-0.012851]$. They combine \refdoc{void-bound}{monitoring allowances} and \refdoc{confidence}{empirical Bernstein bounds} at joint 95\% confidence across three fixed targets under ideal independent sampling. Numerical and physical model errors are excluded.
+Our \refdoc{replication}{fixed replication} uses 6,401 nodes and fresh draws. Joint 95\% intervals for $b_2^{\Lagr}$ are $[0.0040,0.0612]$ and $[-0.1443,-0.0423]$. They include the halo target on page 2 in the same family. The \refdoc{ratio-bounds}{bounds} allow for missed crossings and independent sampling under the Gaussian model.
 \finish{\refdoc{voids}{Estimates and independent checks}}
 
 \startpage{06\quad SEPARATED RETURNS}{A second downcrossing is a different experiment}
@@ -137,7 +137,7 @@ Brownian paths revisit a touched level arbitrarily soon. To define a reproducibl
 \]
 By the strong Markov property, successive Brownian passage times are independent. Each leg has Laplace transform $\exp(-d\sqrt{2\lambda})$. Their sum therefore has the first-passage law at distance $3d$.
 
-\plate{repeats}{6}{\textbf{Completion of a separated return.} The top-hat example in (a) marks the three stopping times. In (b), both filters share one logarithmic density scale. Bins have unit width in variance. Bars give pointwise 95\% Wilson intervals. Downward triangles mark upper endpoints for zero hits. The solid curve is $h_{3d}$ with $d=2.81$ and no fitted parameters.}
+\plate{repeats}{6}{\textbf{Completion of a separated return.} The top-hat example in (a) marks the three stopping times. In (b), both filters share one logarithmic density scale. Bars give pointwise 95\% Wilson intervals. Triangles mark upper endpoints for zero hits. The curve gives $h_{3d}$ for $d=2.81$. Horizontal segments give its means in the sampled unit bins.}
 
 The Brownian calculation predicts $5.943\%$ completion by $S=20$.
 The simulation gives 124,229 of 2,097,152. The monitored top-hat walk yields just 654 of 4,194,304 ($0.0156\%$).

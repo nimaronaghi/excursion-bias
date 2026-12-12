@@ -61,9 +61,9 @@ p_{\rm col} b_{2,\rm col}
 \end{aligned}
 ```
 
-The additional veto removes $0.03549\pm0.00007$ of all top-hat paths. This subset has $b_{2,X}=1.070\pm0.021$. Its contribution to the **unnormalized** curvature is $+0.03798\pm0.00068$, enough to outweigh the negative contribution of the remaining paths. The change in sign thus comes from removing a small population with a strong positive response. In the Brownian calculation the corresponding subset is larger (0.09730 of all paths), yet its unnormalized contribution is only +0.00174. The table records this decomposition for the full horizon only.
+The additional veto removes $0.03549\pm0.00007$ of all top-hat paths. This subset has $b_{2,X}=1.070\pm0.021$. Its contribution to the **unnormalized** curvature is $+0.03798\pm0.00068$, enough to outweigh the negative contribution of the remaining paths. This identity partitions the curvature between disjoint sets of histories at the same horizon. It does not identify a physical mechanism for void formation. In the Brownian calculation the corresponding subset is larger (0.09730 of all paths), yet its unnormalized contribution is only +0.00174. The table records this decomposition for the full horizon only.
 
-## Why the Brownian comparison is decisive
+## Why Brownian curvature is positive
 
 Under a uniform shift the distances become $d+\Delta$ and $c-\Delta$. The total width $L=d+c$ is fixed. For Brownian motion the lower first-exit flux $f_-(S;x,L)$ obeys the backward heat equation in the starting distance $x$. The [two series for this flux](equations.md#5-which-boundary-wins) provide independent numerical representations.
 
@@ -76,7 +76,7 @@ Under a uniform shift the distances become $d+\Delta$ and $c-\Delta$. The total 
 \end{aligned}
 ```
 
-A negative **cumulative** curvature is impossible here for a Brownian walk with constant walls at any finite $T>0$. For an ordinary bin $(l,h]$ the result is twice the *difference* between two fluxes, which may be negative. A top-hat walk also carries a slope. The height alone no longer satisfies this diffusion equation. This diagnostic relies on the specified barriers and shift convention. The turnaround curve changes sign earlier in the observed range. The collapse curve could also become negative beyond 20. We establish neither an asymptotic sign split nor the location of a critical threshold. A negative response in an observed void catalogue would have many other possible causes.
+A negative **cumulative** curvature is impossible here for a Brownian walk with constant walls at any finite $T>0$. For an ordinary bin $(l,h]$ the result is twice the *difference* between two fluxes, which may be negative. A top-hat walk also carries a slope. The height alone no longer satisfies this diffusion equation. This diagnostic relies on the specified barriers and shift convention. The [extended top-hat scan](diagnostics.md) estimates zero crossings near $T=12$ for turnaround and $T=28$ for collapse. Both estimates are negative at 40. These locations depend on monitoring and interpolation. The joint intervals cover only the two void targets at 20 and the specified halo bin. A negative response in an observed void catalogue would have many other possible causes.
 
 ## Integrating the two exits
 

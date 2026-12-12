@@ -1,7 +1,8 @@
-"""Post hoc joint sensitivity intervals for normalized quadratic bias.
+"""Joint intervals for normalized quadratic bias.
 
-Uses the confirmation data with a separate 12-tail error budget. See
-docs/ratio-bounds.md for the monitoring argument and the scope of coverage.
+The original data use a post hoc sensitivity analysis. The fresh replication
+fixed the same 12-tail procedure before sampling. See docs/ratio-bounds.md
+and docs/replication.md for the distinct scopes of coverage.
 """
 
 import argparse
@@ -99,6 +100,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", nargs="?", default="results")
     args = parser.parse_args()
-    print("Post hoc sensitivity | 95% joint ratio bounds | separate 12-tail family")
+    print("Quadratic bias | 95% joint ratio bounds | separate 12-tail family")
     for case, row in report(args.directory).items():
         print(case, " ".join(f"{key}={value:.10g}" for key, value in row.items()))

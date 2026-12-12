@@ -1,6 +1,6 @@
 # Figures and captions
 
-[Paper (PDF)](../paper/note.pdf) · [LaTeX source](../paper/note.tex) · [Reproduce the figures](reproduce.md) · [Equations](equations.md)
+[Paper (PDF)](../paper/note.pdf) · [LaTeX source](../paper/note.tex) · [Reproduce the figures](reproduce.md) · [Equations](equations.md) · [Supplemental figure on bin width and horizon](diagnostics.md)
 
 All plots use dimensionless linear density contrast $\delta$, variance $S=\sigma^2$ and a Gaussian field with $P(k)\propto k^{-2}$. Densities are probabilities **per unit variance** unless the legend specifies a crossing count. Every histogram divides by the initial sample size and bin width. The filters have the same marginal variance. Correlations between scales are different.
 
@@ -44,4 +44,4 @@ Display paths are newly simulated on a separate linear grid with spacing 0.02. T
 
 [![A second downcrossing after a return to the mean and two completion densities](../results/repeats.png)](../results/repeats.pdf)
 
-**Completion of a second passage.** Panel (a) shows a selected top-hat path hitting $-d$, returning to zero and hitting $-d$ again. No upper veto applies. With $d=2.81$, panel (b) compares completion densities on one logarithmic scale. Points are centred on bins of width one. Bars show pointwise 95% Wilson score intervals. Open downward triangles show the upper endpoint for bins with zero hits. The grids and sample sizes are those of figure 1, with 2,097,152 Brownian and 4,194,304 top-hat walks. The illustration uses a separate grid with spacing 0.04. The solid curve in (b) is the Brownian renewal prediction $h_{3d}(S)$. [Data](../results/exits/histograms.csv) · [PDF](../results/repeats.pdf)
+**Completion of a second passage.** Panel (a) shows a selected top-hat path hitting $-d$, returning to zero and hitting $-d$ again. No upper veto applies. With $d=2.81$, panel (b) compares completion densities on one logarithmic scale. Points are centred on bins of width one. Bars show pointwise 95% Wilson score intervals. Open downward triangles show the upper endpoint for bins with zero hits. The grids and sample sizes are those of figure 1, with 2,097,152 Brownian and 4,194,304 top-hat walks. The illustration uses a separate grid with spacing 0.04. The solid curve in (b) is the Brownian renewal density $h_{3d}(S)$. The short horizontal segments integrate that density over the same unit bins as the sampled points. In $(2,3]$ the bin mean is $1.13\times10^{-6}$, almost twice the value of the density at the midpoint. [Data](../results/exits/histograms.csv) · [PDF](../results/repeats.pdf)

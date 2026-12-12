@@ -10,7 +10,7 @@ We repeated the three quadratic response measurements with **2,097,152 fresh tra
 | Void by 20, collapse threshold 1.686 | 0.317181 | +0.03080 ± 0.00295 | +0.02976 ± 0.00318 |
 | Void by 20, turnaround threshold 1.06 | 0.281909 | −0.09329 ± 0.00331 | −0.09503 ± 0.00396 |
 
-The signs agree. The differences are 0.09, 0.24 and 0.34 combined Monte Carlo standard errors, respectively, using independent streams. Each quoted uncertainty is one estimated standard error. The right column uses the [independent halo run](curvature.md) and the [6,401-node void run](void-bound.md). The grids differ, so these distances give a descriptive comparison only.
+The signs agree. The differences are 0.09, 0.24 and 0.34 combined Monte Carlo standard errors, respectively, using independent streams. Each quoted uncertainty is one estimated standard error. The right column uses the [independent halo run](curvature.md) and the [6,401-node void run](void-bound.md). The grids differ, so these distances give a descriptive comparison only. We also [compare the generators at 160 identical nodes](diagnostics.md#comparing-two-generators-on-identical-nodes).
 
 ## Generate and inspect the data
 

@@ -82,7 +82,7 @@ def read(path: Path):
                 row = next(rows, [])
                 if len(row) != len(HEADER) or row[:2] != [str(i), case]:
                     raise ValueError(f"Expected batch {i}, case {case}, and five means")
-                values[i, j] = row[2:]
+                values[i, j] = [float(value) for value in row[2:]]
         if next(rows, None) is not None:
             raise ValueError("Unexpected extra data")
     if not np.all((values >= 0) & (values <= 1)):

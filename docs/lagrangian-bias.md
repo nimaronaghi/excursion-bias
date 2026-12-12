@@ -182,4 +182,4 @@ A separate-universe calculation includes the altered growth and expansion of a r
 
 ### What the present calculation resolves
 
-For $1<S\le1.5$ the main run gives a [linear response](results.md) of 0.94359 to a uniform shift and a Hermite coefficient of 1.17949 at environmental variance 0.004. The ratio is close to the top-hat prediction of $5/4$. Both coefficients use the same covariance, so this is a consistency check. A test of physical halo bias would require the independent spatial selection described above.
+For $1<S\le1.5$ the main run gives a [linear response](results.md) of 0.94359 to a uniform shift and a Hermite coefficient of 1.17949 at environmental variance 0.004. The near-$5/4$ ratio follows from the [projection formula](method.md). At $u=0.004$ and $a=0.125$, the coefficient of the uniform derivative is $1.2495733$ and the slope term carries a factor of $0.000256$. The limiting ratio is an algebraic identity. The two estimates share both paths and the assumed covariance. A test of physical halo bias would require the independent spatial selection described above.

@@ -28,17 +28,31 @@ jobs:
       - run: ruff format --check excursion_bias validation tests
       - run: python -m validation.verify
       - run: python -m validation.dense --report results/validation/dense.csv
+      - run: python -m validation.stride_validate --report results/validation/stride.csv
+      - run: python -m validation.stride_validate --followup --report results/validation/stride-followup.csv
       - run: python -m unittest discover -s tests -v
       - run: python -m excursion_bias.bounds
       - run: python -m excursion_bias.legacy
       - run: python -m excursion_bias.void_bound
       - run: python -m excursion_bias.confidence
       - run: python -m excursion_bias.ratio_bounds
-      - name: Regenerate tables and plots outside the archived results
+      - run: python -m excursion_bias.ratio_bounds results/replication
+      - name: Rebuild six tables from batches and compare them with the archive
         run: |
-          python -c "import shutil; shutil.copytree('results', 'runs/replay', ignore=shutil.ignore_patterns('*.pdf', '*.png'))"
+          python - <<'PY'
+          import shutil
+          skip = shutil.ignore_patterns(
+              "*.pdf", "*.png", "summary.csv", "covariance.csv", "responses.csv", "histograms.csv"
+          )
+          shutil.copytree("results", "runs/replay", ignore=skip)
+          PY
+          python -m excursion_bias.analyze runs/replay/main
+          python -m excursion_bias.analyze runs/replay/early
           python -m excursion_bias.void_stats runs/replay/exits
+          python -m validation.compare runs/replay
+      - name: Render figures from the regenerated tables
+        run: |
           python -m excursion_bias.figures runs/replay
-          git diff --exit-code -- results
+          python -m validation.diagnostic_report runs/replay --plot
       - run: excursion-bias runs/ci --size 2048 --batches 4 --step 0.06
       - run: python -m excursion_bias.analyze runs/ci

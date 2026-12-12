@@ -2,13 +2,13 @@
 
 [![Numerical checks](https://github.com/nimaronaghi/excursion-bias/actions/workflows/checks.yml/badge.svg)](https://github.com/nimaronaghi/excursion-bias/actions/workflows/checks.yml)
 
-Excursion Bias is a Python package for measuring halo and void bias in excursion set theory. We simulate Gaussian density trajectories and use conditional Monte Carlo to measure how the probability of a first crossing responds to a change in background density.
+Excursion Bias measures halo and void bias in excursion set theory. We simulate Gaussian density trajectories in Python and use conditional Monte Carlo to measure how a change in background density affects the probability of a first crossing. The correlated walks use a real-space top hat and $P(k)\propto k^{-2}$.
 
 [Paper (PDF)](paper/note.pdf) · [Methods](docs/method.md) · [Equations](docs/equations.md) · [Figures](docs/figures.md) · [Quick start](#quick-start)
 
 ## Quadratic halo bias
 
-Quadratic bias measures the curvature of this response. For correlated walks in the variance bin $1<S\le1.5$, counting repeated crossings of the collapse threshold increases the expected count by **4.3%** and **reverses the sign of quadratic bias**. We measure **−0.075 ± 0.006** for first crossings, compared with **+0.146** for all upcrossings.
+Quadratic bias measures the curvature of this response. In all ten variance bins, counting every upcrossing gives a higher quadratic bias than counting only the first. In one bin, $1<S\le1.5$, the signs differ. The expected count rises by **4.3%**, while the quadratic bias changes from **−0.075 ± 0.006** on the first-crossing grid to **+0.146** for the analytic upcrossing count.
 
 [![Quadratic halo bias versus variance. In the shaded bin, counting all upcrossings gives positive bias. Both independent first-crossing estimates are negative.](results/quadratic.png)](docs/figures.md#2-quadratic-halo-response)
 
@@ -24,9 +24,21 @@ A void candidate must reach $-2.81$ before the surrounding region reaches the co
 
 *Black paths qualify. Orange paths cross the collapse threshold first. Dashed curves give the downcrossing density without the collapse condition.*
 
-Lowering the upper threshold to the turnaround value $+1.06$ excludes an additional **3.55% of all correlated walks**. Removing this small population changes the cumulative quadratic bias at $S=20$ from **+0.0358 ± 0.0021** to **−0.0944 ± 0.0025**.
+Lowering the upper threshold to the turnaround value $+1.06$ excludes an additional **3.55% of all correlated walks**. At $S=20$ the cumulative quadratic bias changes from **+0.0358 ± 0.0021** to **−0.0944 ± 0.0025** on the 637-node grid. A separate 6,401-node run gives **+0.0298 ± 0.0032** and **−0.0950 ± 0.0040**. In an [extended scan](docs/diagnostics.md), both estimates are negative by $S=40$.
 
 [Void measurements](docs/voids.md) · [Bias curves](docs/figures.md#5-cumulative-bias) · [Second downcrossings](docs/voids.md#separated-return)
+
+## Independent checks
+
+We repeated the calculations using two different ways to generate the trajectories. A [dense Cholesky calculation](docs/dense.md) estimates curvature by finite differences on 2.10 million fresh paths. A [second state update](docs/replication.md) uses 6.29 million additional paths on the fine grids. We fixed the seeds, sample sizes and decision rule for this second experiment before generating the data.
+
+| Quadratic bias | Dense estimate | Fine-grid replication | Joint 95% interval |
+|---|---:|---:|---:|
+| Halo, $1<S\le1.5$ | −0.0845 | −0.0867 | [−0.1460, −0.0290] |
+| Void, collapse veto | +0.0308 | +0.0325 | [+0.0040, +0.0612] |
+| Void, turnaround veto | −0.0933 | −0.0928 | [−0.1443, −0.0423] |
+
+The intervals use only the fine-grid replication. They allow for sampling error and missed crossings under the stated Gaussian model. Both void results are cumulative through $S=20$. The collapse result has the smallest margin above zero. We also report [tests of the binning, random seeds and monitoring grid](docs/diagnostics.md).
 
 ## Quick start
 
@@ -34,11 +46,12 @@ From the repository root, use a virtual environment with Python 3.11 or later. C
 
 ```bash
 python -m pip install ".[plots]"
+python -m validation.verify
 python -m excursion_bias.bounds
-python -m excursion_bias.confidence
+python -m excursion_bias.ratio_bounds results/replication
 ```
 
-The independent halo run gives `b2` ≈ `-0.08244`. The [joint 95% bounds](docs/confidence.md) on the halo and two void curvatures all exclude zero after accounting for sampling error and missed crossings.
+The checksum command checks the included data. The original halo confirmation gives `b2` ≈ `-0.08244`. The last command reproduces the [normalized intervals](docs/replication.md) above. The original [curvature bounds](docs/confidence.md) use a separate sample.
 
 For a small simulation, use a fresh output directory.
 
@@ -60,7 +73,7 @@ We follow the density at one Lagrangian position as the smoothing radius shrinks
 
 For a real-space top hat and $P(k)\propto k^{-2}$, our [two-state sampler](excursion_bias/walks.py) takes one update per scale. We integrate out a shared Gaussian shift to estimate [halo](excursion_bias/estimators.py) and [void](excursion_bias/exits.py) probabilities and their derivatives on the same paths. Starting at $S=0.125$, this cuts the standard error of quadratic halo bias by a [median factor of 4.18](docs/method.md#what-the-precision-ratio-depends-on) across ten bins relative to sampling the shift.
 
-For a Markovian walk with fixed barriers, the [backward heat equation](docs/voids.md#why-the-brownian-comparison-is-decisive) forces cumulative quadratic void bias to stay positive. Our sign reversal for correlated walks applies to the cumulative probability through $S=20$. Predictions for observed voids in radius bins require additional calibration.
+For a Brownian walk with fixed barriers, the [backward heat equation](docs/voids.md#why-brownian-curvature-is-positive) forces cumulative quadratic void bias to stay positive. Our sign reversal for correlated walks applies to the cumulative probability through $S=20$. Predictions for observed voids in radius bins require additional calibration.
 
 ## Related work and citation
 

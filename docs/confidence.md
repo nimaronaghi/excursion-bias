@@ -2,7 +2,7 @@
 
 [Halo bound](curvature.md) · [Void bound](void-bound.md) · [Per-path moments](../results/path-moments.csv) · [Implementation](../excursion_bias/confidence.py)
 
-**Yes, for the three fixed confirmation targets under the independent Gaussian model.** The following intervals combine a simultaneous Monte Carlo bound with deterministic allowances for unobserved crossings. They are in units of the **unnormalized** curvature $p''(0)$. Because $p(0)>0$, they also determine the sign of $b_2^{\rm L}=p''(0)/p(0)$. They do not give confidence intervals for the magnitude of that ratio.
+**Yes, for the three fixed confirmation targets under the independent Gaussian model.** The following intervals combine a simultaneous Monte Carlo bound with deterministic allowances for unobserved crossings. They are in units of the **unnormalized** curvature $p''(0)$. Because $p(0)>0$, they also determine the sign of $b_2^{\rm L}=p''(0)/p(0)$. For its magnitude we [bound the probability and curvature together](ratio-bounds.md) under a separate error budget. The [fresh replication](replication.md) fixes that procedure before simulation.
 
 | Target | Grid mean | Sampling radius | Monitoring adjustment | Combined interval |
 |---|---:|---:|---:|---:|
