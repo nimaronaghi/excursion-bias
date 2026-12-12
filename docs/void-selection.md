@@ -10,7 +10,7 @@ Three comparisons separate these effects.
 | Both thresholds and the monitored variance range | Change the smoothing covariance | How much does the answer depend on memory? |
 | Covariance and the definition of a crossing | Translate both thresholds together | How strongly does the selected population respond to an overdensity? |
 
-The first two questions have a substantial history. The third connects them to bias. A common set of trajectories and a common binning convention let us compare all three without fitting a void catalogue. The scope is a Lagrangian first-exit experiment. Converting the result into a galaxy void size function requires another model, discussed below.
+Within each filter, we apply both barrier choices to the same trajectories and keep the bin edges fixed. This lets us [measure the response of the rejected population](voids.md#which-paths-carry-the-curvature) directly. Converting a Lagrangian first-exit fraction into a galaxy void size function requires an additional model.
 
 ## 1. Two barriers encode two different decisions
 
@@ -98,7 +98,7 @@ These are continuous **Brownian** checks. Finite monitoring changes the exit law
 
 At one extreme, $\delta(S)=G\sqrt S$ with one standard normal $G$ per path. A trajectory with $G<0$ never visits the positive wall. The two prescriptions therefore agree exactly and the lower density is half the Brownian one-wall density. This is the completely correlated limit in [Paranjape, Lam & Sheth, equation 3](https://arxiv.org/pdf/1106.2041). The real-space top-hat lies outside both exactly solvable limits.
 
-For $P(k)\propto k^{-2}$, [Musso & Sheth (2014), equation 48](https://arxiv.org/pdf/1401.8177) give the top-hat covariance $C(s,S)=s[5-(s/S)^2]/4$ for $s\le S$. The slope is Markovian even though the height retains memory. This special spectrum allows an exact state transition between monitoring nodes. The [walk review](walk-review.md) discusses what remains unresolved between them.
+For $P(k)\propto k^{-2}$, [Musso & Sheth (2014), equation 48](https://arxiv.org/pdf/1401.8177) give the top-hat covariance $C(s,S)=s[5-(s/S)^2]/4$ for $s\le S$. The slope is Markovian even though the height retains memory. This special spectrum allows an exact state transition between monitoring nodes. We [bound missed crossings](void-bound.md) between those nodes.
 
 | Study | Comparison | Limit on interpretation |
 |---|---|---|
@@ -122,7 +122,7 @@ g&=\frac{p_{\rm lost}}{p_1}.
 
 This identity uses derivatives of probability divided by probability. It holds at every order and for either monitoring convention if used consistently. A small rejected fraction can still matter when rejected walks are unusually sensitive to the imposed shift. If rejections are rare, estimating the difference of the unnormalized derivatives on shared paths avoids dividing by a nearly zero rejected count.
 
-The [bias review](bias-review.md) also distinguishes a uniform shift from conditioning on a smoothed environment. Gaussian weighting by a long mode of variance $a$ shifts the history along $C(S,a)/a$. Even in the widely separated limit this profile tends to $5/4$ for the scale-free top-hat above. The distinction survives changing the selection from one barrier to two.
+Our [definition of bias](lagrangian-bias.md) distinguishes a uniform shift from conditioning on a smoothed environment. Gaussian weighting by a long mode of variance $a$ shifts the history along $C(S,a)/a$. Even in the widely separated limit this profile tends to $5/4$ for the scale-free top-hat above. The distinction survives changing the selection from one barrier to two.
 
 ## 4. From a walk fraction to a void size function
 
@@ -169,8 +169,8 @@ Several independent lines of evidence constrain the interpretation of a response
 
 The apparent tension between positive small-void bias in simulations and the Brownian sign check above is instructive. The sign proof concerns a Lagrangian fraction at fixed variance with $d\ge c$. Fitted thresholds for watersheds can have $d<c$. Radius shifts, tracer selection, motion and the conversion between Lagrangian and Eulerian volume also change the observable. A direct test would identify the same objects across matched backgrounds, record their Lagrangian first-exit histories and measure how many move between Eulerian radius bins.
 
-### Reading the contribution
+### Which histories determine the sign?
 
-Correlated walks, a reduced cloud veto, two-barrier bias and quadratic void responses all have precedents. The useful numerical comparison is to put **the rejected fraction and both response orders on the same footing**. That means retaining censored paths, checking both barrier orderings, comparing one and two barriers on identical histories, and separating monitoring error from Monte Carlo uncertainty. A claim about catalogue abundances would additionally require a spectrum normalization, an evolution prescription, a tracer population and a finder.
+We keep censored paths in the denominator and evaluate both upper thresholds on each walk. Moving the threshold from 1.686 to 1.06 removes only 3.55% of all correlated paths through $S=20$. The [removed population](voids.md#which-paths-carry-the-curvature) has a quadratic response of $1.070\pm0.021$. This large positive contribution explains why the less restrictive selection gives positive cumulative curvature even though the remaining population gives negative curvature.
 
-This narrative review covers primary studies available through **12 December 2026**. Searches followed the two-barrier solution, correlated-step and moving-barrier alternatives, spherical shell crossing, volume conservation, tracer selection, separate-universe bias and survey validation. Equation and figure references use the linked versions. The review does not establish priority for any numerical estimator.
+Our [independent confirmation](void-bound.md) separates numerical monitoring error from Monte Carlo uncertainty. The [joint confidence calculation](confidence.md) checks the two cumulative signs together with the halo result. It gives no constraint on the sign in an individual radius bin.

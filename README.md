@@ -1,64 +1,69 @@
 # Excursion Bias
 
 [![Numerical checks](https://github.com/nimaronaghi/excursion-bias/actions/workflows/checks.yml/badge.svg)](https://github.com/nimaronaghi/excursion-bias/actions/workflows/checks.yml)
-[Research note · PDF](paper/note.pdf) · [All six figures](docs/figures.md) · [Equations](docs/equations.md) · [Reproduce](docs/reproduce.md) · [Literature review](docs/literature.md)
 
-**How much does the history of a density fluctuation change what forms there?** This Python package follows a Gaussian density field as the smoothing radius shrinks. The first upward crossing selects a candidate dark matter halo. A first downward crossing can select a void, provided a larger surrounding region did not qualify for collapse first.
+Excursion Bias is a Python package for measuring halo and void bias in excursion set theory. We simulate Gaussian density trajectories and use conditional Monte Carlo to measure how the probability of a first crossing responds to a change in background density.
 
-[![First upward crossing of a collapse threshold on a Brownian walk and on a smoother correlated walk. Histograms under the paths compare simulation to theory.](results/haloes.png)](docs/figures.md#1-first-upcrossing)
+[Paper (PDF)](paper/note.pdf) · [Methods](docs/method.md) · [Equations](docs/equations.md) · [Figures](docs/figures.md) · [Quick start](#quick-start)
 
-*The black paths illustrate first crossings. The bars use 2.10 million Brownian and 4.19 million correlated walks. The solid lines give exact first-passage theory on the left and a conditional Monte Carlo estimate on the right. The last row divides each difference by its standard error.* [Caption and data](docs/figures.md#1-first-upcrossing)
+## Quadratic halo bias
 
-## Two tests of quadratic bias
+Quadratic bias measures the curvature of this response. For correlated walks in the variance bin $1<S\le1.5$, counting repeated crossings of the collapse threshold increases the expected count by **4.3%** and **reverses the sign of quadratic bias**. We measure **−0.075 ± 0.006** for first crossings, compared with **+0.146** for all upcrossings.
 
-**Haloes.** In the variance bin $1<S\le1.5$, counting all upcrossings raises the expected count by just **4.3%** relative to first hits. Yet it predicts a positive quadratic response, **+0.146**. First hits gave **−0.075 ± 0.006**, and an independent follow-up gave **−0.082 ± 0.010**. [Halo results](docs/results.md) · [Sign check](docs/curvature.md)
+[![Quadratic halo bias versus variance. In the shaded bin, counting all upcrossings gives positive bias. Both independent first-crossing estimates are negative.](results/quadratic.png)](docs/figures.md#2-quadratic-halo-response)
 
-**Voids.** By variance 20, a collapse veto removes **30.06%** of Brownian lower crossings and **7.50%** of correlated ones. Moving the upper threshold from collapse to turnaround flips the correlated cumulative quadratic response from **+0.0358 ± 0.0021** to **−0.0944 ± 0.0025**. An independent 6,401-node experiment supports both signs after accounting for missed crossings. [Void results](docs/voids.md) · [Sign check](docs/void-bound.md)
+*The right panel isolates the shaded bin. An independent run on a finer grid gives −0.082 ± 0.010. The Hertz approximation predicts the correct sign but overestimates the magnitude. Error bars show ±1.96 Monte Carlo standard errors. Text values use ±1 standard error.*
 
-[![First lower crossing before the upper collapse barrier, with histograms including and omitting the cloud veto](results/voids.png)](docs/figures.md#4-first-downcrossing)
+[Halo measurements](docs/results.md) · [First-crossing distributions](docs/figures.md#1-first-upcrossing) · [Monitoring error](docs/curvature.md)
 
-*The orange paths hit the upper wall first and are vetoed. The dashed histogram comparison ignores earlier collapse. A separate [second-downcrossing experiment](docs/voids.md#separated-return) requires a return to the mean before the next entry.*
+## Void bias and the void-in-cloud effect
 
-## Why the sign matters
+A void candidate must reach $-2.81$ before the surrounding region reaches the collapse threshold $+1.686$. By variance $S=20$, this rule excludes **30.06%** of first downcrossings for Markovian walks and **7.50%** for correlated walks.
 
-For the lower-first probability $p_-(T,\Delta)$ through variance $T$, add a uniform shift $\Delta$ to the whole walk. The first two Lagrangian responses measure the slope and curvature of the relative abundance. In the continuous Brownian model with constant walls the heat equation fixes the sign,
+[![Void selection in Markovian and correlated walks. Black trajectories reach the lower barrier first. Orange trajectories reach the upper barrier first and are excluded. Histograms compare first exits with and without this condition.](results/voids.png)](docs/figures.md#4-first-downcrossing)
 
-```math
-\begin{aligned}
-b_n^{\rm L}(\le T)&=\frac{\partial_\Delta^n p_-(T,0)}{p_-(T,0)},\\
-p_-(T,0)\,b_2^{\rm L}(\le T)&=2f_-(T)>0.
-\end{aligned}
-```
+*Black paths qualify. Orange paths cross the collapse threshold first. Dashed curves give the downcrossing density without the collapse condition.*
 
-Here $f_-$ is the lower-exit density and $T$ is positive and finite. The correlated walk retains a slope, so this Brownian constraint no longer follows. [Derivation from the smoothing kernel](docs/equations.md) · [Response curves](docs/figures.md#5-cumulative-bias)
+Lowering the upper threshold to the turnaround value $+1.06$ excludes an additional **3.55% of all correlated walks**. Removing this small population changes the cumulative quadratic bias at $S=20$ from **+0.0358 ± 0.0021** to **−0.0944 ± 0.0025**.
 
-These are dimensionless, one-position Lagrangian statistics for $P(k)\propto k^{-2}$ and fixed barriers. Quoted errors are one Monte Carlo standard error. The halo comparison tests Rice counts and Hertz survival. The [Stratonovich closure](docs/equations.md#3-from-counts-to-survival) remains an open numerical comparison. The void sign change is specific to the cumulative horizon studied. It need not persist at larger variances or in individual radius bins. Predicting actual halo or void catalogues would require calibration.
+[Void measurements](docs/voids.md) · [Bias curves](docs/figures.md#5-cumulative-bias) · [Second downcrossings](docs/voids.md#separated-return)
 
-### Do the signs survive missed crossings?
+## Quick start
 
-The [joint confidence calculation](docs/confidence.md) combines a finite-sample bound for the three confirmation estimates with separate allowances for missed crossings. All three curvature intervals exclude zero at a joint confidence level of at least 95% under independent Gaussian sampling. The bound covers these fixed targets, including both void barriers on shared paths.
-
-## Implementation
-
-- **Stream the trajectories.** An [exact two-state transition](excursion_bias/walks.py) for the top hat replaces a dense covariance factorization. Work grows linearly with the number of observed scales.
-- **Integrate out one Gaussian variable.** [Running extrema](excursion_bias/estimators.py) and a [surviving interval](excursion_bias/exits.py) give hit probabilities and both derivatives on the same paths. At a monitoring start of 0.125 the sampled comparator’s error for quadratic halo bias was a median **4.18 times** the integrated error across ten bins. [Both errors depend on the start.](docs/method.md#what-the-precision-ratio-depends-on)
-- **Verify independently.** [Tests](tests) compare against dense Cholesky whitening, Gaussian quadrature, Brownian bridges, two first-exit series and archived batches. The [error analysis](docs/void-bound.md) separates missed events from sampling noise.
-
-## Run the checks
-
-Use Python 3.11 or later in a virtual environment. The numerical checks run directly on the included batches.
+From the repository root, use a virtual environment with Python 3.11 or later. Check the published results directly from the included batches.
 
 ```bash
 python -m pip install ".[plots]"
-python -m unittest discover -s tests -v
 python -m excursion_bias.bounds
-python -m excursion_bias.void_bound
 python -m excursion_bias.confidence
-python -m excursion_bias.figures
 ```
 
-The installed `excursion-bias` command also runs the halo simulator. For a small fresh run use `python -m excursion_bias.simulate runs/demo` followed by `python -m excursion_bias.analyze runs/demo`. The [reproduction guide](docs/reproduce.md) gives the production commands, seeds, data schema and plotting instructions.
+The independent halo run gives `b2` ≈ `-0.08244`. The [joint 95% bounds](docs/confidence.md) on the halo and two void curvatures all exclude zero after accounting for sampling error and missed crossings.
 
-## Research record
+For a small simulation, use a fresh output directory.
 
-The project extends [Nima Ronaghi’s MSc work at Sharif University of Technology](docs/notebook.md). The review covers [correlated first passage](docs/walk-review.md), [bias definitions](docs/bias-review.md) and [cosmic voids](docs/void-review.md). [Provenance and limitations](docs/literature.md#research-provenance) distinguish the original research and the AI-assisted extension. This computational study has not undergone journal peer review. Cite [CITATION.cff](CITATION.cff) and the commit used.
+```bash
+excursion-bias runs/demo --batches 4 --size 2048 --step 0.06
+python -m excursion_bias.analyze runs/demo
+```
+
+This writes `summary.csv` and `covariance.csv` to `runs/demo`. See the [reproduction guide](docs/reproduce.md) for production settings, seeds, tests and plotting commands.
+
+## Numerical method
+
+We follow the density at one Lagrangian position as the smoothing radius shrinks and the variance $S=\sigma^2$ grows. For a background shift $\Delta$, the crossing probability $p$ defines the bias coefficients through the expansion
+
+```math
+\frac{p(\Delta)}{p(0)}
+=1+b_1^{\rm L}\Delta+\frac{1}{2}b_2^{\rm L}\Delta^2+O(\Delta^3).
+```
+
+For a real-space top hat and $P(k)\propto k^{-2}$, our [two-state sampler](excursion_bias/walks.py) takes one update per scale. We integrate out a shared Gaussian shift to estimate [halo](excursion_bias/estimators.py) and [void](excursion_bias/exits.py) probabilities and their derivatives on the same paths. Starting at $S=0.125$, this cuts the standard error of quadratic halo bias by a [median factor of 4.18](docs/method.md#what-the-precision-ratio-depends-on) across ten bins relative to sampling the shift.
+
+For a Markovian walk with fixed barriers, the [backward heat equation](docs/voids.md#why-the-brownian-comparison-is-decisive) forces cumulative quadratic void bias to stay positive. Our sign reversal for correlated walks applies to the cumulative probability through $S=20$. Predictions for observed voids in radius bins require additional calibration.
+
+## Related work and citation
+
+[Related work](docs/literature.md) covers [correlated first passage](docs/first-passage.md), [Lagrangian bias](docs/lagrangian-bias.md) and [void selection](docs/void-selection.md). We test the Rice and Hertz predictions here. A comparison with the full [Stratonovich approximation](docs/equations.md#3-from-counts-to-survival) remains open.
+
+Please cite [Excursion Bias](CITATION.cff) with the commit used for your analysis.

@@ -1,6 +1,6 @@
 # Figures and captions
 
-[Six-page research note](../paper/note.pdf) · [LaTeX source](../paper/note.tex) · [Redraw the plates](reproduce.md) · [Equations](equations.md)
+[Paper (PDF)](../paper/note.pdf) · [LaTeX source](../paper/note.tex) · [Reproduce the figures](reproduce.md) · [Equations](equations.md)
 
 All plots use dimensionless linear density contrast $\delta$, variance $S=\sigma^2$ and a Gaussian field with $P(k)\propto k^{-2}$. Densities are probabilities **per unit variance** unless the legend specifies a crossing count. Every histogram divides by the initial sample size and bin width. The filters have the same marginal variance. Correlations between scales are different.
 

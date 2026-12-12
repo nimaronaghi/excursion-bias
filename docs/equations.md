@@ -1,10 +1,10 @@
 # From smoothing a density field to measuring bias
 
-[Notebook](notebook.md) · [Numerical method](method.md) · [First-passage review](walk-review.md)
+[Bias recurrence](notebook.md) · [Numerical method](method.md) · [First-passage theory](first-passage.md)
 
 A walk can cross the collapse threshold three times and still represent only one first hit. It can also cross the void threshold after first entering a larger collapsing region. The calculations below show where the history of the walk enters each probability, and how that choice changes the response to a uniform perturbation.
 
-The equation numbers refer to Nima Ronaghi's Sharif MSc thesis. We use $S$ for variance, $B$ for a positive single barrier and $b_n$ for a Lagrangian response of order $n$. A subscript on a function denotes a partial derivative unless it labels a crossing channel.
+Equation numbers follow the [original derivation](notebook.md#reference). We use $S$ for variance, $B$ for a positive single barrier and $b_n$ for a Lagrangian response of order $n$. A subscript on a function denotes a partial derivative unless it labels a crossing channel.
 
 ## 1. What the window remembers
 
@@ -34,7 +34,7 @@ For $P(k)=A k^{-2}$ each window gives $S\propto A/R$. Expressing the covariance 
 | Spherical top hat | $3(\sin x-x\cos x)/x^3$ | $(5-r^2)/4$ |
 | Gaussian | $\exp(-x^2/2)$ | $\sqrt{2/(1+r^2)}$ |
 
-These are thesis equations 7.2–7.4. The cutoff adds independent Fourier shells. The other windows reweight modes that were already contributing at the previous scale. Their increments are correlated even though the underlying field is Gaussian. See [Nikakhtar et al. (2018), §2](https://arxiv.org/pdf/1802.04207#page=2) and [Musso & Sheth (2014), equation 48](https://arxiv.org/pdf/1401.8177#page=7).
+Equations 7.2–7.4 show how the choice of window changes the covariance. The cutoff adds independent Fourier shells. The other windows reweight modes that were already contributing at the previous scale. Their increments are correlated even though the underlying field is Gaussian. See [Nikakhtar et al. (2018), §2](https://arxiv.org/pdf/1802.04207#page=2) and [Musso & Sheth (2014), equation 48](https://arxiv.org/pdf/1401.8177#page=7).
 
 One can check the top-hat entry directly in real space. For this spectrum the unsmoothed two-point correlation at separation $\ell>0$ is $\xi(\ell)=A/(4\pi\ell)$. Let $R$ be the larger of two concentric radii and $\rho$ the smaller. The mean inverse distance to a point at radius $y\le R$, averaged over the larger sphere's volume, is $(3R^2-y^2)/(2R^3)$. Averaging this expression over the smaller sphere sets $\langle y^2\rangle=3\rho^2/5$, giving
 
@@ -91,7 +91,7 @@ Write the rate per unit log variance as $U(\nu)=S n_+(S)$. Changing variables fr
 \end{aligned}
 ```
 
-Writing $Q=1-\Phi$ and $z=(1+\Gamma^2)\nu^2/2$, the [integral evaluates](walk-review.md#a-closed-form-with-linear-evaluation-cost) to
+Writing $Q=1-\Phi$ and $z=(1+\Gamma^2)\nu^2/2$, the [integral evaluates](first-passage.md#a-closed-form-with-linear-evaluation-cost) to
 
 ```math
 \mathcal R=\frac{Q(\nu)}{2}+T(\nu,\Gamma)
@@ -127,7 +127,7 @@ Approximating higher crossing cumulants by these pair terms gives the [Nikakhtar
 
 The quotient tends to one at $J=0$, recovering Hertz when the pair correction vanishes. The logarithm requires $J<1$. A numerical evaluation must also check that survival decreases. The analytical comparisons here use Hertz and the raw count. Stratonovich illustrates the additional information a pair-based prediction would require.
 
-## 4. The notebook recurrence and its quadratic term
+## 4. Barrier derivatives and quadratic bias
 
 For a uniform perturbation $\Delta$, a fixed bin probability $p$ changes to $p(B-\Delta)$. Divide by the unperturbed probability and expand, holding both bin edges fixed.
 
@@ -136,7 +136,7 @@ For a uniform perturbation $\Delta$, a fixed bin probability $p$ changes to $p(B
 =1+b_1\Delta+\frac12 b_2\Delta^2+O(\Delta^3).
 ```
 
-Differentiating $p b_n$ once yields thesis equation 6.45. The same algebra applies to a differential density or an expected count if that is the quantity being compared.
+Differentiating $p b_n$ once yields the recurrence in equation 6.45. The same algebra applies to a differential density or an expected count if that is the quantity being compared.
 
 ```math
 \begin{aligned}
@@ -145,7 +145,7 @@ b_{n+1}&=b_1b_n-\partial_B b_n.
 \end{aligned}
 ```
 
-For a scale-free walk with a single constant barrier, the continuum density per unit variance has the form $f=B^{-2}g(S/B^2)$. The prefactor is essential. Differentiating at fixed $S$, then using $b_1=B^{-1}h(S/B^2)$ in the recurrence, yields the two corrected notebook expressions.
+For a scale-free walk with a single constant barrier, the continuum density per unit variance has the form $f=B^{-2}g(S/B^2)$. The prefactor is essential. Differentiating at fixed $S$, then using $b_1=B^{-1}h(S/B^2)$ in the recurrence, gives the linear and quadratic coefficients.
 
 ```math
 \begin{aligned}
@@ -175,11 +175,11 @@ B^2\mathcal R_{BB}&=2(U-\nu U').
 \end{aligned}
 ```
 
-Since $U$ is positive, survival lowers the differential linear response. No such sign follows for the quadratic correction. For an actual bin $(s_l,s_r]$, first difference the cumulative probability $1-e^{-\mathcal R}$, then take its derivatives and normalize. The [notebook reconstruction](notebook.md) compares this calculation with the original working lines.
+Since $U$ is positive, survival lowers the differential linear response. No such sign follows for the quadratic correction. For an actual bin $(s_l,s_r]$, first difference the cumulative probability $1-e^{-\mathcal R}$, then take its derivatives and normalize. We [check the scaling terms](notebook.md) against the exact sharp-k solution.
 
 ## 5. Which boundary wins?
 
-Following thesis section 4.3, use two absorbing walls at $\delta=-d$ and $\delta=+c$, with the archived script's $d=2.81$, $c=1.686$ and $L=d+c$. Write $f_-$ and $f_+$ for first exits through the lower and upper walls. A lower crossing after an upper exit fails the void selection.
+We place two absorbing walls at $\delta=-d$ and $\delta=+c$ (section 4.3). In the reference calculation $d=2.81$, $c=1.686$ and $L=d+c$. Write $f_-$ and $f_+$ for first exits through the lower and upper walls. A lower crossing after an upper exit fails the void selection.
 
 For sharp-k walks, let $h_z(S)=z\phi(z/\sqrt S)/S^{3/2}$. For $z>0$ this is the one-wall first-hit density. At an upper exit the walk can restart independently at distance $L$ from the lower wall. Subtracting those histories gives equation 4.23.
 
@@ -197,7 +197,7 @@ f_-(S)&=\frac1L\sum_{j=1}^\infty
 \end{aligned}
 ```
 
-See [Sheth & van de Weygaert (2004), appendix C](https://arxiv.org/abs/astro-ph/0311260) and [D'Amico et al. (2011), equation 8](https://arxiv.org/pdf/1011.1229#page=5). Thesis equations 4.25–4.26 use an approximation in the **squared** height $y=d^2/S$ with $D=d/L$.
+See [Sheth & van de Weygaert (2004), appendix C](https://arxiv.org/abs/astro-ph/0311260) and [D'Amico et al. (2011), equation 8](https://arxiv.org/pdf/1011.1229#page=5). Equations 4.25–4.26 of the [original derivation](notebook.md#reference) use an approximation in the **squared** height $y=d^2/S$ with $D=d/L$.
 
 ```math
 S f_-(S)\simeq

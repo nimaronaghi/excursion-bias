@@ -1,10 +1,8 @@
 # First crossings, recrossings and the sign of quadratic bias
 
-[Methods](method.md) · [Error analysis](curvature.md) · [Data and reproduction](reproduce.md) · [Research history](notebook.md)
+[Methods](method.md) · [Error analysis](curvature.md) · [Data and reproduction](reproduce.md) · [Bias recurrence](notebook.md)
 
-**Question.** In the scale-free top-hat experiment, does the approximation that best describes the linear response also capture the quadratic response?
-
-**Answer.** The Hertz approximation improves on counting every upcrossing in linear-response root-mean-square error across these ten bins. It can still overstate the magnitude of the quadratic effect. In $1<S\le1.5$ the two approximations even predict different signs. The first-hit calculation favors a small negative response. This is a test of one stochastic collapse model.
+We measure how a uniform background density shift changes the first-crossing probability across ten variance bins. The Hertz survival approximation cuts the root-mean-square error in linear bias from 0.1483 to 0.0715 relative to counting all upcrossings. At quadratic order the two approximations predict opposite signs in $1<S\le1.5$. We find a negative response in that bin, substantially smaller in magnitude than Hertz predicts.
 
 ![Linear and quadratic responses across ten bins with estimated precision gains](../results/precision.png)
 
@@ -44,7 +42,7 @@ The [main table](../results/main/summary.csv) supplies errors, environmental res
 | (12, 16] | 0.04269 | −0.2267 | −0.2202 | −0.1541 |
 | (16, 20] | 0.03143 | −0.2518 | −0.1943 | −0.1262 |
 
-For each model and response, take the square root of the unweighted mean of squared differences from the ten numerical estimates. Hertz yields **0.0715** for the linear coefficient versus **0.1483** for all upcrossings. For the quadratic coefficient the values are **0.1373** and **0.1834**. These are descriptive errors with equal weight per chosen bin. Changing the range, binning or weighting can change the ranking. In particular, for $(4,6]$ the Hertz quadratic estimate is close while its linear estimate is −0.1035 compared with −0.0165 from first passage. The original qualitative comparison with Hertz has a useful but limited range of validity.
+For each model and response, take the square root of the unweighted mean of squared differences from the ten numerical estimates. Hertz yields **0.0715** for the linear coefficient versus **0.1483** for all upcrossings. For the quadratic coefficient the values are **0.1373** and **0.1834**. These are descriptive errors with equal weight per chosen bin. Changing the range, binning or weighting can change the ranking. In particular, for $(4,6]$ the Hertz quadratic estimate is close while its linear estimate is −0.1035 compared with −0.0165 from first passage. A lower average error across the ten bins therefore does not guarantee a better prediction in a specific bin.
 
 ## Numerical checks
 
@@ -61,6 +59,6 @@ The small paired mesh shifts do not bound remaining derivative error. The cumula
 
 ## Relation to recent work
 
-[Musso, Paranjape & Sheth (2012)](https://arxiv.org/abs/1205.3401) already study quadratic bias with correlated steps. [Noorikuhani & Baghram (2026), section 3.1](https://arxiv.org/html/2611.24632v1) explain why higher derivatives of sampled multiplicities are hard to resolve. The contribution here is a reproducible combination of a special covariance, exact conditional integration, explicit finite-bin responses and a sign check with monitoring error. The results neither establish priority for these ingredients nor test the full Stratonovich approximation.
+[Musso, Paranjape & Sheth (2012)](https://arxiv.org/abs/1205.3401) already study quadratic bias with correlated steps. [Noorikuhani & Baghram (2026), section 3.1](https://arxiv.org/html/2611.24632v1) explain why higher derivatives of sampled multiplicities are hard to resolve. We exploit the top-hat covariance to integrate out a common shift, evaluate both derivatives on fixed bins and check the sign after allowing for missed crossings. We have yet to test the full Stratonovich approximation.
 
 Two natural extensions are to compare a matched pair-correlation closure in these bins and to test a realistic power spectrum against an independent spatial halo catalogue. The two-state sampler and the proof rely on this particular covariance. They would need to be revisited for either a new filter or a new spectrum.

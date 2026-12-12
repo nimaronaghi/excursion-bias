@@ -30,7 +30,7 @@
 \begin{document}
 \color{ink}
 \startpage{01\quad FIRST PASSAGE}{First crossings and quadratic bias in correlated walks}
-{\large Nima Ronaghi\quad $\cdot$\quad Research software note\quad $\cdot$\quad December 2026}\par
+{\large Nima Ronaghi\quad $\cdot$\quad Computational cosmology\quad $\cdot$\quad December 2026}\par
 Counting returns can reverse the sign of quadratic halo bias. For void candidates the sign depends on when a surrounding cloud disqualifies a walk. We test both effects using correlated Gaussian paths and Brownian controls.
 
 \plate{haloes}{1}{\textbf{First passage through the collapse barrier.} At a fixed position, decreasing the smoothing radius increases the variance $S$. Panels (a,b) mark the first upcrossing of one of 256 illustrative paths per filter. A diamond marks a return in (b). In (c,d) each bar is the fraction of all walks hitting in that bin divided by $\Delta S=0.25$. Left, 2,097,152 Brownian paths and the reflection law. Right, 4,194,304 top-hat walks, their conditional first-hit estimate and the expected count of all upcrossings. Panels (e,f) show bin-matched differences in standard errors, using paired batches on the right. All axes are dimensionless.}
@@ -75,7 +75,7 @@ The pair-based Stratonovich closure is \refdoc{equations}{described separately} 
 
 The bin was selected after inspection. A fresh sample on a linear mesh gave $-0.08244\pm0.01006$.
 Combining a \refdoc{confidence}{finite-sample bound} with the \refdoc{curvature}{monitoring analysis} gives an interval of $[-0.006170,-0.001218]$ for the unnormalized curvature $p''$ in this bin. The calculation covers the halo and both void confirmation targets jointly.
-\finish{\refdoc{notebook}{Thesis recurrence and notebook calculation}}
+\finish{\refdoc{notebook}{Barrier derivatives and the bias recurrence}}
 
 \startpage{03\quad CONDITIONAL MONTE CARLO}{Integrating the shared Gaussian shift}
 For Brownian motion $W$ and $K=\sqrt{15/8}$, the following kernel generates the top-hat covariance exactly at the observed nodes. The pair $(X,J)$ has Markov transitions even though the height alone retains memory.
@@ -98,7 +98,7 @@ The median error ratio is $4.18$ at $a=0.125$ and $4.82$ at $a=0.0625$. Both err
 \finish{\refdoc{method}{Sampler and conditional estimators}}
 
 \startpage{04\quad VOID SELECTION}{Which lower crossings survive a surrounding cloud?}
-The Sharif MSc defense proposed measuring bias in voids. Accept the first hit of $-d$ only if it precedes the first hit of $+c$. An earlier upper hit assigns a larger surrounding patch to collapse.
+We measure how an earlier collapse changes the abundance and bias of void candidates. We count a first hit of $-d$ only if it precedes the first hit of $+c$. An earlier upper hit assigns the surrounding region to collapse.
 
 \plate{voids}{4}{\textbf{First downcrossing before collapse.} Black paths reach $-2.81$ before $+1.686$. Orange paths are vetoed at the upper wall. Panels (c,d) use all initial walks in Fig.~1, including censored paths in the denominator. The dashed comparison drops the veto. Solid curves give the Brownian solution (left) and integrated estimate (right). Panels (e,f) show residuals as in Fig.~1, omitting the empty first bin.}
 
@@ -113,7 +113,7 @@ When $l'=h'$ the partition freezes. All intercepts below the split exited first 
  w_-=\Phi(z),\qquad w_-'=-\phi(z)/\sqrt V,\qquad w_-''=-z\phi(z)/V.
 \]
 By $T=20$, the veto removes $7.50\pm0.02\%$ of top-hat candidates versus $30.06\%$ for Brownian motion, consistent with \href{https://arxiv.org/abs/1106.2041}{Paranjape, Lam \& Sheth}. Using \href{https://arxiv.org/abs/1304.6087}{the revised depth $2.717$} raises the accepted top-hat fraction by $3.075\%$ relative to $d=2.81$.
-\finish{\refdoc{void-review}{Void physics and the threshold convention}}
+\finish{\refdoc{void-selection}{Void physics and the threshold convention}}
 
 \startpage{05\quad TWO-BARRIER BIAS}{A sign test for memory in the walk}
 For a Brownian walk the distance to the lower wall becomes $d+\Delta$ under a uniform shift. The width $L=d+c$ is unchanged. The lower flux $f_-$ satisfies the backward heat equation in the starting distance. For the cumulative event $p_-(T)=\Pr(\tau_-\le T,\tau_-<\tau_+)$ this gives
@@ -144,6 +144,6 @@ The simulation gives 124,229 of 2,097,152. The monitored top-hat walk yields jus
 Its slope persists across each crossing, so restarting at the same height with an independent slope would change the process. This comparison depends on the reset level and has no void-count interpretation.
 
 \subhead{Scope and reproducibility}
-These are dimensionless, one-position Lagrangian statistics for one Gaussian spectrum. Predicting observed void counts requires a radius mapping, tracer model and finder. The \refdoc{literature}{literature review}, \refdoc{reproduce}{commands}, batch tables and tests accompany this note. The study extends Nima Ronaghi's 2018 Sharif MSc research with AI-assisted analysis and software development. It has not undergone journal peer review.
+We measure Lagrangian responses at a single position for a scale-free Gaussian field. Predicting observed void counts requires a radius mapping, tracer model and void finder. We provide \refdoc{literature}{related work}, \refdoc{reproduce}{reproduction instructions}, batch tables and tests. We used AI assistance in the analysis and software development. This work has not undergone journal peer review.
 \finish{\refdoc{figures}{Figure sources and captions}}
 \end{document}

@@ -1,6 +1,6 @@
 # Estimating bias without differentiating a histogram
 
-[Research question](../README.md) · [From the notebook](notebook.md) · [Results](results.md) · [Error analysis](curvature.md)
+[Overview](../README.md) · [Bias recurrence](notebook.md) · [Results](results.md) · [Error analysis](curvature.md)
 
 ## A specific experiment
 
@@ -78,7 +78,7 @@ d_2&=\frac{z_r\phi(z_r)-z_l\phi(z_l)}{v}.
 \end{aligned}
 ```
 
-The estimates are $\bar w$ and $\bar d_n/\bar w$. The numerators are unbiased on the specified grid. Ratios have the usual finite-sample bias. Derivatives are bounded for fixed $a>0$. The active maximum cannot switch when all heights move by the same amount. In contrast, integrating an arbitrary correlated coordinate can leave a minimum over unequal slopes, where a naive second derivative misses boundary terms. See the [review of conditional integration](walk-review.md#reducing-noise-without-changing-the-grid).
+The estimates are $\bar w$ and $\bar d_n/\bar w$. The numerators are unbiased on the specified grid. Ratios have the usual finite-sample bias. Derivatives are bounded for fixed $a>0$. The active maximum cannot switch when all heights move by the same amount. In contrast, integrating an arbitrary correlated coordinate can leave a minimum over unequal slopes, where a naive second derivative misses boundary terms. See the [conditional integration argument](first-passage.md#reducing-noise-without-changing-the-grid).
 
 For the paired comparator we also sample $A$. Multiply the hit indicator by $1$, $A/v$ and $A^2/v^2-1/v$. These are the Gaussian likelihood weights for a uniform mean shift. The formulas above are their conditional expectations given the residual. This is Rao–Blackwellization. It removes the conditional component of variance, including for the influence functions of the ratios. The [measured gain](results.md) refers to this specific sampled comparator, without assuming a runtime advantage over every possible algorithm.
 
@@ -104,7 +104,7 @@ These are heuristic powers for ordinary bins. Atoms shared by the two maxima, ch
 
 Compare $\mathrm{SE}\sqrt{N}$ between runs to remove the path-count dependence. On halving $a$, the median multiplier across bins was **1.77** for the integrated quadratic estimator and **2.01** for its sampled counterpart. The relative advantage rose while both absolute precisions deteriorated. A different score direction, binning or compute budget would require a new benchmark. See the [main](../results/main/summary.csv) and [earlier-start](../results/early/summary.csv) tables.
 
-## 3. Connect to the environmental statistic in the thesis
+## 3. Response to a smoothed environment
 
 In this section $u$ denotes the environmental variance and $a$ the start of monitoring. For $0<u\le a$ define $Y=\delta(u)/u$ and $j=J(a)/v_J$ with $v_J=3a/8$. The desired Hermite weights are $Y$ and $Y^2-1/u$. Their Gaussian projections involve
 
@@ -124,7 +124,7 @@ d_2^{\rm H}&=c^2 d_2+2ce j d_1+e^2(j^2-1/v_J)w.
 \end{aligned}
 ```
 
-Averaging and dividing by $\bar w$ gives the two measured coefficients. As $u$ tends to zero with the grid fixed, the factors relative to the uniform responses become $5/4$ and $25/16$. This window dependence follows from [Paranjape & Sheth (2012)](https://arxiv.org/abs/1105.2261) and the [Hermite construction](https://arxiv.org/abs/1205.3401). It is encoded in the covariance, so the projected measurement is not an independent discovery of those factors. [The bias review](bias-review.md) explains what changes if some monitored nodes precede $u$.
+Averaging and dividing by $\bar w$ gives the two measured coefficients. As $u$ tends to zero with the grid fixed, the factors relative to the uniform responses become $5/4$ and $25/16$. This window dependence follows from [Paranjape & Sheth (2012)](https://arxiv.org/abs/1105.2261) and the [Hermite construction](https://arxiv.org/abs/1205.3401). It is encoded in the covariance, so the projected measurement is not an independent discovery of those factors. We [derive the finite-grid correction](lagrangian-bias.md#4-a-finite-grid-check-specific-to-the-top-hat) when some monitored nodes precede $u$.
 
 ## 4. Match the analytical curves to the bins
 
@@ -137,7 +137,7 @@ p''(B)&=2[U-\nu dU/d\nu]/B^2.
 \end{aligned}
 ```
 
-[The analytical module](../excursion_bias/theory.py) uses these boundary terms for sharp-k Brownian first passage, the mean count of all upward crossings $R$, and the Hertz model $1-\exp(-R)$. For the second statistic, “mass” means expected count. Hertz models upcrossings as independent. The [first-passage review](walk-review.md) gives $R$ and the limits of that assumption. All curves use the same bin edges. A pointwise prediction at a bin midpoint can give a different answer near a zero.
+[The analytical module](../excursion_bias/theory.py) uses these boundary terms for sharp-k Brownian first passage, the mean count of all upward crossings $R$, and the Hertz model $1-\exp(-R)$. For the second statistic, “mass” means expected count. Hertz models upcrossings as independent. The [first-passage calculation](first-passage.md#crossing-rates-and-return-excursions) gives $R$ and the limits of that assumption. All curves use the same bin edges. A pointwise prediction at a bin midpoint can give a different answer near a zero.
 
 ## 5. Uncertainty, memory and checks
 

@@ -1,24 +1,24 @@
-# From a 2018 notebook to a quadratic response
+# Barrier derivatives and the quadratic bias recurrence
 
-[Estimator](method.md) · [Full results](results.md) · [Review of bias definitions](bias-review.md)
+[Estimator](method.md) · [Halo results](results.md) · [Bias definitions](lagrangian-bias.md)
 
-This project continues Nima Ronaghi's MSc research at Sharif University of Technology, *Non-Linear Structure Formation in Cosmology and First Up-Crossing in Non-Markov Processes* (English title page dated December 2018). Equation numbers below follow the final thesis. The original manuscript is in Persian.
+We can obtain quadratic bias by differentiating the linear response with respect to the collapse barrier. The key is to keep the variance bin fixed. If we change variables from barrier height to variance, two explicit powers of the barrier enter the calculation. Dropping either one changes the result.
 
-## What was already there
+## From analytical predictions to numerical tests
 
-| Source | Question it addressed | What is carried forward |
+| Original calculation | Physical question or method | Present test |
 |---|---|---|
 | June 2018 whiteboard and notebook | How does a survival factor change bias? Can the linear result yield the quadratic one? | The derivative recurrence and a check of its scaling variables |
-| Chapter 4, equations 4.23–4.26 and figures 4.4–4.5 | Which downcrossings survive a surrounding cloud? | [Two signed barriers](equations.md#5-which-boundary-wins) and [bias in voids](voids.md), proposed in the conclusion and on the final defense slide |
+| Chapter 4, equations 4.23–4.26 and figures 4.4–4.5 | Which downcrossings survive a surrounding cloud? | [Two absorbing barriers](equations.md#5-which-boundary-wins) and the [response of void candidates](voids.md) |
 | Chapter 6, equations 6.45–6.54 | Barrier derivatives, Hertz survival and Hermite-weighted bias | Separate uniform shifts and smoothed environments |
 | Chapter 7, equations 7.2–7.4 and figures 7.6–7.9 | Constructing correlated paths, missed crossings and the proximity of the linear estimate to Hertz | The same scale-free top-hat kernel, a finite-bin comparison and a quantified grid check |
-| Archived Python experiments | Cholesky sampling, first-hit selection, conditional histograms | A memory-bounded state representation, explicit bin edges and independent batch errors |
+| Initial simulations | Cholesky sampling, first-hit selection, conditional histograms | A memory-bounded state representation, explicit bin edges and independent batch errors |
 
-The archive contains exploratory code and an unlabelled three-column table. The exact input ensemble and plotting sequence cannot be established from those files. All new plotted points come from the published simulation configuration. The handwritten algebra below is a reconstruction with standardized symbols. It distinguishes the working page from the thesis's general barrier recurrence.
+Equation and figure numbers refer to [the 2018 thesis](#reference). We generated the plotted measurements from the [published simulation settings](reproduce.md). The original exploratory tables lack enough information to reconstruct the earlier plots exactly.
 
-## The two boxed lines
+## Differentiating a survival probability
 
-The photographed notebook writes a crossing density in terms of a survival exponent $\psi$. Reading primes as $S$ derivatives, its working expressions correspond to
+Write the crossing density in terms of a survival exponent $\psi$. To test the change of variables, we reconstruct two trial expressions from the 2018 notebook, interpreting primes as derivatives with respect to $S$.
 
 ```math
 \begin{aligned}
@@ -28,7 +28,7 @@ b_{20}&\overset{?}{=}\ b_{10}^2+\frac{2S}{B}\partial_S b_{10}.
 \end{aligned}
 ```
 
-The whiteboard links the survival exponent to an integrated upcrossing rate. Some other symbols there are faint. The two boxes give a useful test of what is held fixed. The thesis's barrier recurrence in equation 6.45 is exact for a rigid shift,
+The question marks indicate where the scaling argument needs a check. Start with the exact barrier recurrence for a uniform shift (equation 6.45).
 
 ```math
 \begin{aligned}
@@ -59,11 +59,11 @@ b_2&=b_1^2+\frac{b_1+2S \partial_S b_1}{B}.
 
 The missing terms under this reading are $2/B$ and $b_1/B$, respectively. Using $\nu=B/\sqrt S$ instead also requires differentiating the explicit powers of $B$. A finite clock, a moving barrier or a non-scale-free spectrum can break this one-variable scaling. The production estimator differentiates a fixed-bin probability directly and needs none of these scaling assumptions.
 
-### A quick falsification test
+### Sharp-k consistency check
 
 For continuous sharp-k walks, $f=B\phi(\nu)S^{-3/2}$. The corrected expressions give $b_1=(\nu^2-1)/B$ and $b_2=\nu^2(\nu^2-3)/B^2$, in agreement with two direct derivatives. For example, at $S=B^2$, linear bias vanishes while the quadratic response is $-2/B^2$. The first uncorrected expression would give a spurious linear response $-2/B$. See [the sharp-k tests](../tests/test_theory.py).
 
-### What survives of the Hertz comparison
+### The Hertz survival approximation
 
 Write $R=\int_0^S n_+(s) ds$ for the expected number of upward crossings. The Hertz density is $f_{\rm H}=n_+ e^{-R}$. If $b_n^+$ denotes the response of the positive-slope count, direct product differentiation gives
 
@@ -74,11 +74,11 @@ b_2^{\rm Htz}&=b_2^++2b_1^+R_B+R_B^2-R_{BB}.
 \end{aligned}
 ```
 
-Here $R_B<0$, reproducing the sign of the thesis's linear subtraction in equation 6.52. The new experiment compares finite bins, so it first differences the cumulative Hertz probability and only then forms ratios. The quadratic effect depends on both derivatives of the survival exponent. Linear agreement alone need not persist.
+Since $R_B<0$, survival lowers the linear response as in equation 6.52. The quadratic correction depends on both derivatives of $R$. In the [finite-bin experiment](results.md) we first difference the cumulative Hertz probability at the bin edges, then form the ratios. Agreement at linear order need not persist at quadratic order.
 
 ## A separate check on conditional histograms
 
-One working script estimates the slope of a conditional abundance ratio in six bins of $z=\delta_0/\sqrt{S_0}$. Its connection to the published thesis figures is uncertain. Under a small linear perturbation $R(z)=1+\alpha z$, use positive intervals $[j,j+1)$ and their reflections for $j=0,1,2$. Define $m_j=j+1/2$, $p_j=\Phi(j+1)-\Phi(j)$ and $d_j=\phi(j)-\phi(j+1)$. Mirroring cancels the constant term. Averaging the six slopes with probability normalizers $q_j$ gives the gain
+We test the slope estimator used in an early calculation with six bins of $z=\delta_0/\sqrt{S_0}$. We cannot establish which thesis figures, if any, used this implementation. Under a small linear perturbation $R(z)=1+\alpha z$, use positive intervals $[j,j+1)$ and their reflections for $j=0,1,2$. Define $m_j=j+1/2$, $p_j=\Phi(j+1)-\Phi(j)$ and $d_j=\phi(j)-\phi(j+1)$. Mirroring cancels the constant term. Averaging the six slopes with probability normalizers $q_j$ gives the gain
 
 ```math
 G=\frac13\sum_{j=0}^2\frac{d_j}{m_j q_j}.
@@ -91,3 +91,7 @@ G=\frac13\sum_{j=0}^2\frac{d_j}{m_j q_j}.
 | Conditional means $d_j/p_j$ and exact probabilities | 1.000000 |
 
 Run `python -m excursion_bias.legacy`. The first row attenuates a linear signal by 7.73% even if $S_0$ tends to zero at fixed standardized bin widths. This calculation assumes the parent variance is known. It does not measure an error in any archived result. For the unbinned estimator in equation 6.54, the Gaussian weighting convention used here is the probabilists' Hermite basis $H_1=z$, $H_2=z^2-1$.
+
+## Reference
+
+N. Ronaghi (2018). *Non-Linear Structure Formation in Cosmology and First Up-Crossing in Non-Markov Processes*. MSc thesis, Sharif University of Technology. The equation numbers follow the Persian manuscript. The English title page is dated December 2018.

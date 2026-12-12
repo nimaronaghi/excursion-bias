@@ -1,8 +1,8 @@
 # The cloud veto can change the sign of quadratic void bias
 
-[Equations](equations.md#5-which-boundary-wins) · [Monitoring error](void-bound.md) · [Void literature](void-review.md) · [Batch data](../results/exits) · [Replay](reproduce.md#two-barrier-runs)
+[Equations](equations.md#5-which-boundary-wins) · [Monitoring error](void-bound.md) · [Void selection](void-selection.md) · [Batch data](../results/exits) · [Replay](reproduce.md#two-barrier-runs)
 
-The last slide of Nima Ronaghi’s Sharif MSc defense and the thesis conclusion (p. 78) proposed extending the bias calculation to voids. Chapter 4, section 4.3 and figures 4.4–4.5 discuss the competing thresholds. The archived calculation stops at the **first lower crossing** and checks for earlier collapse. Here the full earlier history enters, including the immediately preceding node. We also measure a [second, separated passage](#separated-return) as a distinct experiment.
+We measure how the collapse of a larger region changes the bias of void candidates inside it. A path qualifies at its **first lower crossing** only if every earlier observation, including the immediately preceding one, lies below the collapse threshold. A [second downcrossing after a return to the mean](#separated-return) defines a separate experiment.
 
 **Main result.** For a real-space top hat, changing the upper veto from collapse to turnaround reverses the sign of the cumulative second response through variance 20. The Brownian control obeys a positivity identity for any finite horizon. This comparison concerns one position in a Gaussian initial field. All quantities below are dimensionless.
 
@@ -25,7 +25,7 @@ b_n^{\rm L}(\le T)&=\frac{\partial_\Delta^n p_-(T,0)}{p_-(T,0)}.
 
 The denominator includes the effect of the cloud veto. For the one-wall probability $p_1(T)$ omit the condition on $\tau_+$. The veto removes a fraction $1-p_-/p_1$ of all lower candidates. We never divide the histogram by the number of survivors or by the number of hits in the displayed range.
 
-The main choice $d=2.81$ reproduces the historical [Sheth & van de Weygaert calculation](https://arxiv.org/pdf/astro-ph/0311260) and the 2018 script. [Jennings, Li & Hu, Appendix A](https://arxiv.org/pdf/1304.6087#page=15) corrected the spherical shell-crossing value to about 2.717 for the Einstein–de Sitter model. The calculation below tests both. The upper choices $c=1.686$ and $1.06$ represent collapse and turnaround. A smaller upper threshold rejects more histories.
+We set $d=2.81$ to match [Sheth & van de Weygaert](https://arxiv.org/pdf/astro-ph/0311260). [Jennings, Li & Hu, Appendix A](https://arxiv.org/pdf/1304.6087#page=15) corrected the spherical shell-crossing value to about 2.717 for the Einstein–de Sitter model. The calculation below tests both. The upper choices $c=1.686$ and $1.06$ represent collapse and turnaround. A smaller upper threshold rejects more histories.
 
 ## What changed at variance 20?
 
@@ -51,7 +51,7 @@ Brownian entries are continuum calculations. Top-hat entries are monitored estim
 
 ## Which paths carry the curvature?
 
-At any fixed shift, every history that passes the stricter turnaround veto also passes the collapse veto. Let $p_X$ count the histories accepted under collapse but rejected under turnaround. Subtract the two sets of batch weights **before** computing the ratio and its error. This is the same partition used in the [review of lost histories](void-review.md).
+At any fixed shift, every history that passes the stricter turnaround veto also passes the collapse veto. Let $p_X$ count the histories accepted under collapse but rejected under turnaround. Subtract the two sets of batch weights **before** computing the ratio and its error. This gives the [response of the rejected population](void-selection.md#small-differences-in-counts-can-hide-differences-in-bias).
 
 ```math
 \begin{aligned}
@@ -132,4 +132,4 @@ For Brownian motion, the strong Markov property gives three independent first pa
 
 At $T=20$ the prediction is 0.059429. Simulation gives **124,229 / 2,097,152 = 0.059237**. The smooth monitored walk gives **654 / 4,194,304 = 0.000156 ± 0.000006**, with **188 / 1,048,576** in the earlier-start sample. These are fractions of all walks. The error is binomial. This repeat statistic uses sampled paths and has no continuous-monitoring error bound here.
 
-The experiment measures first-exit probabilities at random Lagrangian positions. Predicting void radii or Eulerian centre bias would also require a cosmological spectrum, volume mapping, tracer selection and a void finder. The [review](void-review.md) discusses these distinctions and the existing simulation evidence.
+The experiment measures first-exit probabilities at random Lagrangian positions. Predicting void radii or Eulerian centre bias would also require a cosmological spectrum, volume mapping, tracer selection and a void finder. We compare these requirements with [survey and simulation measurements](void-selection.md#survey-and-simulation-comparisons).

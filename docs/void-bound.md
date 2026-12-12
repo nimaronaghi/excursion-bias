@@ -79,7 +79,7 @@ Now extend continuous observation from $u$ back to $u/2$, starting with $u=a$. T
 q(u)=\mathcal R_d(u)+\mathcal R_c(u),
 ```
 
-where $\mathcal R_B$ is the [unconditional mean number of upcrossings](walk-review.md#a-closed-form-with-linear-evaluation-cost) at distance $B$. No independence between walls is assumed. Use the intercept of the longer history, with variance $v_u=5u/12$.
+where $\mathcal R_B$ is the [unconditional mean number of upcrossings](first-passage.md#a-closed-form-with-linear-evaluation-cost) at distance $B$. No independence between walls is assumed. Use the intercept of the longer history, with variance $v_u=5u/12$.
 
 Set $z_q=-\Phi^{-1}(q/2)$, with $\phi,\Phi$ the standard normal density and CDF. Over an event of probability at most $q$, the positive part of $Z^2-1$ has its largest integral in the two extreme tails. Here $z_q>1$, so this integral is $2z_q\phi(z_q)$. The negative part has magnitude at most one. A valid absolute allowance for the signed change is therefore
 

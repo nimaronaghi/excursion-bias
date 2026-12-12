@@ -1,8 +1,8 @@
 # First passage with correlated steps
 
-**How much mass can a finite grid miss?** An ensemble of a billion trajectories can measure the wrong probability very precisely. Sampling more walks reduces noise. A finer grid also detects some walks that went above the barrier and returned between observations. These effects can be separated analytically for two useful scale-free models.
+A trajectory may cross the barrier and return between observations. Increasing the number of walks reduces sampling noise but leaves this systematic error intact. We use the difference between the mean continuous crossing count and the mean number of observed transitions to bound the first hits missed by a finite grid.
 
-This chapter reviews the physics and numerical methods, then derives a monitoring-error bound and its dependence on grid spacing. The bound can be evaluated before drawing a trajectory. It constrains an unconditional first-hit probability. Propagation to a finite-scale correlation requires an extra argument, and differentiation of the bound is generally invalid.
+We derive the grid dependence for two scale-free models. The [probability bound](#a-bound-on-missed-crossings) can be evaluated before drawing a trajectory. It constrains an unconditional first-hit probability. A finite-scale correlation needs another argument, and differentiating the bound generally fails. We derive separate curvature bounds for [haloes](curvature.md) and [voids](void-bound.md).
 
 [Problem](#the-event-being-counted) · [Exact controls](#exact-controls) · [Approximations](#where-the-first-crossing-approximations-differ) · [Simulation](#sampling-the-process) · [Grid bound](#a-bound-on-missed-crossings) · [Convergence](#why-the-windows-converge-at-different-rates) · [Physical limits](#what-a-first-passage-benchmark-can-establish)
 
@@ -349,6 +349,6 @@ The difference between aggregate counts and particle-level assignment is especia
 
 Extensions also change which event is relevant. [Sheth & van de Weygaert (2004)](https://arxiv.org/abs/astro-ph/0311260) require competition between two barriers for voids. [Furlanetto, Zaldarriaga & Hernquist (2004)](https://arxiv.org/abs/astro-ph/0403697) relate ionized regions to a scale-dependent ionization criterion. [Lam & Li (2012)](https://arxiv.org/abs/1205.0059) investigate the role of correlated steps for environment-dependent collapse in modified gravity. The [void experiment](voids.md) extends the shared-intercept estimator to the first of two competing exits. A moving or environment-dependent barrier would require a separate analysis.
 
-### Scope and source selection
+### From the grid bound to the measured bias
 
-This is a targeted critical review through 12 December 2026. It follows the literature on first crossings, smoothing kernels, Gaussian comparison, level crossings and numerical monitoring through journal articles and arXiv, including references cited in the foundational papers and recent numerical comparisons. The 2026 preprints are identified separately. The comparison inequalities, count-deficit calculation, asymptotic expansions and example grid are derived here from established results. No priority claim is made. The review does not attempt a census of halo mass function fitting formulas, all merger-tree codes or all physical models of collapse.
+We use the comparison inequalities and asymptotic expansions above to choose the monitoring mesh. On the [main halo grid](results.md#numerical-checks) the bound on additional probability missed by $S=20$ is 0.00160. The [independent sign test](curvature.md) instead weights missed histories by a Gaussian score. This extra step is essential because a small probability error alone leaves the sign of its second derivative undetermined.

@@ -16,7 +16,7 @@ The final endpoints are rounded outwards. The collapse case has the least cleara
 
 The halo bin and the two void configurations were selected from earlier explorations. Each follow-up fixed its targets, sample size, grid and seeds before generating the confirmation data. The halo estimate uses 4,194,304 residual walks on a 705-node grid. Both void estimates use the **same** 2,097,152 residual walks on a 6,401-node grid. The sampling unit is a single independent path, not a grid point, bin or threshold.
 
-We added this calculation during review, after examining the three-standard-error checks. We replayed the original confirmation streams to recover the mean square of each individual-path score. The [replay code](../excursion_bias/path_moments.py) uses the existing seeds and exact same number of observations. Every replayed batch mean must match its archived first moment to rounding precision. A replay contributes zero new samples. No confidence claim is made for the exploratory scan, the full response curves or an inferred critical threshold.
+We chose this finite-sample check after examining the three-standard-error results. We replayed the original confirmation streams to recover the mean square of each individual-path score. The [replay code](../excursion_bias/path_moments.py) uses the existing seeds and exact same number of observations. Every replayed batch mean must match its archived first moment to rounding precision. A replay contributes zero new samples. No confidence claim is made for the exploratory scan, the full response curves or an inferred critical threshold.
 
 ## Bounding the raw score
 

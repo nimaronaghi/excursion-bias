@@ -2,7 +2,7 @@
 
 For a scale-free spectrum with index $-2$, a real-space top-hat can produce a large-scale environmental coefficient **25% larger in magnitude** than the response to a uniform density shift. The Gaussian window gives a factor of $\sqrt{2}$. These factors arise from the smoothing windows, even with perfectly Gaussian initial conditions. Treating their difference as evidence for a new collapse mechanism would misread the experiment.
 
-This chapter reviews how that distinction arose, when it survives a first-crossing constraint, and what simulations can test. The [numerical method](method.md) addresses the narrower problem of estimating the response of a specified random-walk model.
+We derive the window factors under a first-crossing constraint and [measure both responses](results.md#a-bin-where-the-approximations-disagree) on the same paths. The [conditional estimator](method.md) lets us compare the two definitions without differencing noisy histograms.
 
 ## 1. Four measurements that share a name
 
@@ -21,7 +21,7 @@ The first three are accessible to one-point trajectory simulations. The last req
 
 [Kaiser (1984)](https://ntrs.nasa.gov/citations/19850028648) showed how rare regions of a Gaussian field can cluster strongly. [Bond et al. (1991)](https://ntrs.nasa.gov/citations/19910069579) supplied the first-crossing construction that assigns a scale to patches exceeding a threshold on several scales. [Mo & White (1996)](https://arxiv.org/abs/astro-ph/9512127) related the conditional initial abundance to the clustering of evolved haloes. The distinction between a threshold exceedance, a first crossing and a final halo enters before any numerical approximation.
 
-For this chapter the uniform Lagrangian coefficients are
+We define the uniform Lagrangian coefficients by
 
 ```math
 b_n^{\rm L} = \frac{1}{p}
@@ -180,6 +180,6 @@ A separate-universe calculation includes the altered growth and expansion of a r
 3. **Separate window choice from halo selection.** At common peak height, replace the exact top-hat covariance by the Gaussian covariance, then by a measured protohalo filter. Introduce peak or shear selection as a separate change. Only the last steps require a spatial or multivariate model.
 4. **Test physical calibration.** For a specified cosmology, halo finder, epoch and mass definition, compare a blind prediction with a separate-universe response and a low-wavenumber cross-spectrum. Report the Lagrangian-to-Eulerian mapping and retain cross-bin covariance.
 
-### Scope of the review
+### What the present calculation resolves
 
-This is a targeted narrative review through **12 December 2026**. Searches of arXiv, journal articles and archival records followed four strands of primary work on conditional first crossings, correlated-step and peak bias, Lagrangian estimators and separate-universe calibration. Equation and figure numbers refer to the linked versions. The review prioritizes studies with a testable connection to the measured quantity. It does not establish priority for the algebra above or cover all bias operators, primordial non-Gaussianity or survey modelling.
+For $1<S\le1.5$ the main run gives a [linear response](results.md) of 0.94359 to a uniform shift and a Hermite coefficient of 1.17949 at environmental variance 0.004. The ratio is close to the top-hat prediction of $5/4$. Both coefficients use the same covariance, so this is a consistency check. A test of physical halo bias would require the independent spatial selection described above.

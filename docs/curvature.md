@@ -49,7 +49,7 @@ We have used the nonnegative **random count deficit** before differentiation. An
 
 ### Computing the count terms
 
-Let $R(s)$ be the continuous mean number of upcrossings since zero, given in the [first-passage review](walk-review.md#a-bound-on-missed-crossings). Subtract $R(a)$ and the sum of sampled upward transition probabilities after $a$. In the code this is the difference between two raw cumulative count deficits. Clipping a probability bound would spoil this step.
+Let $R(s)$ be the continuous mean number of upcrossings since zero, given in the [crossing-count derivation](first-passage.md#a-bound-on-missed-crossings). Subtract $R(a)$ and the sum of sampled upward transition probabilities after $a$. In the code this is the difference between two raw cumulative count deficits. Clipping a probability bound would spoil this step.
 
 For a pair $s_i<s_j$, use $h=B/\sqrt{s_i}$, $k=B/\sqrt{s_j}$, correlation $\rho$, $d=\sqrt{1-\rho^2}$, $\ell=(k/h-\rho)/d$ and $r=(h/k-\rho)/d$. The pair probability is $\Phi(h)-\Phi_2(h,k;\rho)$. Its second derivative is
 
