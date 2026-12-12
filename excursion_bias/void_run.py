@@ -17,6 +17,7 @@ from .exits import CASES, CHANNELS, DEPTH, EDGES, HEIGHT, WALLS, correlated_batc
 
 MOMENTS = [f"{name}_{key}" for name in CASES for key in ("p", "d1", "d2")]
 COUNTS = [f"{name}_hits" for name in CHANNELS]
+STEP = 0.0125
 RUNS = {
     "top": (800193, 0.0625),
     "early": (607721, 0.03125),
@@ -28,7 +29,7 @@ def _draw(task):
     anchor, size, seq = task
     rng = np.random.Generator(np.random.PCG64(seq))
     if anchor:
-        m, hits = correlated_batch(size, rng, anchor=anchor, step=0.0125)
+        m, hits = correlated_batch(size, rng, anchor=anchor, step=STEP)
         return m.reshape(len(MOMENTS), -1), hits
     from .bridges import bridge_counts
 
@@ -66,7 +67,7 @@ def simulate(directory, run, batches, size, workers=1):
         "edges": EDGES.tolist(),
     }
     if anchor:
-        meta.update(anchor=anchor, step=0.0125, walls=WALLS)
+        meta.update(anchor=anchor, step=STEP, walls=WALLS)
     else:
         from .bridges import bridge_tv_bound
 

@@ -5,13 +5,15 @@ import csv
 import itertools
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.special import ndtr
 
+from .bridges import bridge_tv_bound
 from .exit_theory import brownian_exit
-from .exits import CHANNELS, DEPTH, EDGES, HEIGHT, WALLS
-from .void_run import COUNTS, MOMENTS
+from .exits import CASES, CHANNELS, DEPTH, EDGES, HEIGHT, WALLS
+from .void_run import COUNTS, MOMENTS, RUNS, STEP
 
 BINS = np.array([0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20])
 CONTRASTS = (("void", "lower"), ("turn", "void"), ("eds", "void"), ("coarse", "void"))
@@ -19,7 +21,20 @@ CONTRASTS = (("void", "lower"), ("turn", "void"), ("eds", "void"), ("coarse", "v
 
 def read(root, run):
     root = Path(root)
-    meta = json.loads((root / f"{run}.json").read_text())
+    meta = json.loads((root / f"{run}.json").read_text(encoding="utf8"))
+    seed, anchor = RUNS[run]
+    if meta.get("seed") != seed or meta.get("engine") != "PCG64":
+        raise ValueError("Unexpected random stream")
+    if anchor is None:
+        if not np.isclose(
+            meta.get("tv_bound", np.nan),
+            bridge_tv_bound(EDGES, DEPTH, HEIGHT),
+            rtol=1e-10,
+            atol=0,
+        ):
+            raise ValueError("Unexpected bridge settings")
+    elif meta.get("anchor") != anchor or meta.get("step") != STEP:
+        raise ValueError("Unexpected monitoring grid")
     batches = meta["batches"]
     size = meta["size"]
     if not isinstance(batches, int) or batches < 2 or not isinstance(size, int) or size < 1:
@@ -51,6 +66,20 @@ def read(root, run):
         counts = data[field]
         if (counts < 0).any() or (counts % 1).any() or (counts.sum(1) > size).any():
             raise ValueError("Each path may contribute at most one hit per channel")
+    if np.any(data["void_hits"] > data["lower_hits"]) or np.any(
+        data["repeat_hits"].cumsum(1) > data["lower_hits"].cumsum(1)
+    ):
+        raise ValueError("Void or repeat without a corresponding first lower crossing")
+    if anchor is not None:
+        for case in CASES:
+            p = data[case + "_p"]
+            if np.any(p < 0) or np.any(p.sum(1) > 1 + 1e-12):
+                raise ValueError("Invalid first-exit probability")
+        # The lower hit occurs at the same time for any surviving upper veto.
+        if np.any(data["turn_p"] > data["void_p"] + 1e-13) or np.any(
+            data["void_p"] > data["lower_p"] + 1e-13
+        ):
+            raise ValueError("Inconsistent ordering of nested lower exits")
     return data, size
 
 
@@ -120,14 +149,24 @@ def wilson(count, n):
 
 
 def summarize(directory):
+    """Validate every input and finish both computations before replacing any table."""
     directory = Path(directory)
+    batches = {name: read(directory, name) for name in RUNS}
+    with TemporaryDirectory(dir=directory) as tmp:
+        staging = Path(tmp)
+        _tables(staging, batches)
+        for name in ("responses.csv", "histograms.csv"):
+            (staging / name).replace(directory / name)
+
+
+def _tables(directory, batches):
     grids = (BINS, [0, 20])
     with (directory / "responses.csv").open("w", newline="") as buf:
         table = csv.writer(buf, lineterminator="\n")
         table.writerow("run case lo hi p b1 b2 p_se b1_se b2_se".split())
         for run in ("top", "early", "sharp_exact"):
             if run != "sharp_exact":
-                data, _ = read(directory, run)
+                data, _ = batches[run]
             for edges in grids:
                 samples = {}
                 for case in ("halo", "lower", "void", "turn", "eds", "coarse"):
@@ -159,13 +198,16 @@ def summarize(directory):
 
     with (directory / "histograms.csv").open("w", newline="") as buf:
         table = csv.writer(buf, lineterminator="\n")
-        table.writerow("run case lo hi hits paths p p_se integrated_or_exact".split())
+        table.writerow(
+            "run case lo hi hits paths p p_se integrated_or_exact wilson_low wilson_high".split()
+        )
         for run in ("sharp", "top", "early"):
-            data, size = read(directory, run)
+            data, size = batches[run]
             n = len(data) * size
             for case in CHANNELS:
                 hits = data[case + "_hits"].sum(0).astype(int)
                 p = hits / n
+                left, right = wilson(hits, n)
                 if run == "sharp":
                     comparison = exact(EDGES, case)[0]
                 elif case != "repeat":
@@ -174,7 +216,21 @@ def summarize(directory):
                     comparison = [""] * len(p)
                 for j, (lo, hi) in enumerate(itertools.pairwise(EDGES)):
                     err = np.sqrt(p[j] * (1 - p[j]) / n)
-                    table.writerow([run, case, lo, hi, hits[j], n, p[j], err, comparison[j]])
+                    table.writerow(
+                        [
+                            run,
+                            case,
+                            lo,
+                            hi,
+                            hits[j],
+                            n,
+                            p[j],
+                            err,
+                            comparison[j],
+                            left[j],
+                            right[j],
+                        ]
+                    )
 
 
 if __name__ == "__main__":

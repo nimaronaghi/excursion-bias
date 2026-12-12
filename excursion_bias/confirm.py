@@ -9,13 +9,18 @@ from .analyze import save_table
 from .estimators import integrated
 from .walks import record_maxima
 
+BATCHES, SIZE, SEED = 128, 32768, 702019
+
 
 def mesh():
     """Uniform step 1/512. Monitor from 1/8 and include both bin endpoints."""
     return np.arange(64, 769) / 512, np.array([0, 448, 704])
 
 
-def run(path: Path, batches=128, size=32768, seed=702019):
+def run(path: Path, batches=BATCHES, size=SIZE, seed=SEED):
+    if batches < 2 or size < 1:
+        raise ValueError("Need at least two nonempty batches")
+    path.parent.mkdir(exist_ok=True, parents=True)
     if path.exists():
         raise FileExistsError(path)
     grid, indices = mesh()

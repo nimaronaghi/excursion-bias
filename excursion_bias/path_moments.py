@@ -11,8 +11,8 @@ from . import confirm, void_confirm
 from .estimators import integrated
 from .walks import record_maxima
 
-SIZE = 32768
-HALO_BATCHES, HALO_SEED = 128, 702019
+SIZE = confirm.SIZE
+HALO_BATCHES, HALO_SEED = confirm.BATCHES, confirm.SEED
 
 
 def replay(task):
@@ -29,7 +29,9 @@ def replay(task):
         values = {}
         for name, limit in zip(("void", "turn"), limits, strict=True):
             z = limit / sd
-            values[name] = -z * np.exp(-0.5 * z**2) / np.sqrt(2 * np.pi) / sd**2
+            density = np.exp(-0.5 * z**2)
+            kernel = np.multiply(-z, density, out=np.zeros_like(z), where=density != 0)
+            values[name] = kernel / np.sqrt(2 * np.pi) / sd**2
     return [(name, i, x.size, x.mean(), np.mean(x * x)) for name, x in values.items()]
 
 

@@ -14,12 +14,12 @@ from scipy.special import ndtri
 
 from .analyze import ratio
 from .bounds import count_curvature, count_deficit
+from .confirmation_data import read
 from .exits import DEPTH, HEIGHT
 from .theory import _phi, _rice
 from .void_confirm import BATCHES, mesh
 
 _CASES = (("void", HEIGHT), ("turn", 1.06))
-_COLUMNS = ("batch", *(f"{case}_{key}" for case, _ in _CASES for key in ("p", "d1", "d2")))
 
 
 def early_allowance(anchor: float, depth: float, height: float) -> float:
@@ -69,19 +69,10 @@ def allowance(height: float) -> dict[str, float]:
 
 def report(path) -> dict[str, dict[str, float]]:
     """Summarize the independent confirmation batches with a three-SE check."""
-    rows = np.genfromtxt(path, names=True, delimiter=",", ndmin=1)
-    if (
-        rows.dtype.names != _COLUMNS
-        or rows.size != BATCHES
-        or not np.array_equal(rows["batch"], np.arange(BATCHES))
-        or any(not np.isfinite(rows[key]).all() for key in _COLUMNS)
-    ):
-        raise ValueError(f"Expected {BATCHES} complete, ordered, finite confirmation batches")
+    rows = read(path, halo=False)
     result = {}
     for case, height in _CASES:
         mass, curvature = rows[f"{case}_p"], rows[f"{case}_d2"]
-        if np.any((mass < 0) | (mass > 1)) or not mass.mean() > 0:
-            raise ValueError("Invalid lower-exit probabilities")
         b2 = ratio(curvature, mass)
         mean = float(curvature.mean())
         se = float(curvature.std(ddof=1) / np.sqrt(BATCHES))

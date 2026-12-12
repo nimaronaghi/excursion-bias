@@ -15,6 +15,7 @@ from scipy.special import ndtr, ndtri
 from .analyze import ratio
 from .certificate import _deficits
 from .confirm import mesh
+from .confirmation_data import read
 from .theory import _rice
 
 BARRIER = 1.686
@@ -74,9 +75,7 @@ def allowance():
 
 
 def report(path):
-    rows = np.genfromtxt(path, names=True, delimiter=",")
-    if rows.size != 128 or not np.array_equal(rows["batch"], np.arange(128)):
-        raise ValueError("Expected all 128 confirmation batches")
+    rows = read(path, halo=True)
     b2 = ratio(rows["d2"], rows["p"])
     raw = rows["d2"].mean()
     se = rows["d2"].std(ddof=1) / np.sqrt(len(rows))

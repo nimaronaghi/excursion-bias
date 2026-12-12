@@ -47,7 +47,23 @@ def _read(path):
     grid, locations = monitoring_grid(edges, cfg.step, max(STRIDES))
     n = len(edges) - 1
     if (
-        data["edges"] != edges.tolist()
+        data["rng"] != "PCG64"
+        or rows.dtype.names
+        != (
+            "batch",
+            "stride",
+            "lo",
+            "hi",
+            "p",
+            "d1",
+            "d2",
+            "sample_p",
+            "sample_d1",
+            "sample_d2",
+            "env_d1",
+            "env_d2",
+        )
+        or data["edges"] != edges.tolist()
         or data["nodes"] != len(grid)
         or data["strides"] != list(STRIDES)
         or rows.size != cfg.batches * len(STRIDES) * n
@@ -62,6 +78,13 @@ def _read(path):
         or any(not np.isfinite(rows[key]).all() for key in rows.dtype.names)
     ):
         raise ValueError("Invalid batch data or ordering")
+    for key in ("p", "sample_p"):
+        mass = rows[key]
+        if np.any(mass < 0) or np.any(mass.sum(axis=-1) > 1 + 1e-12):
+            raise ValueError("First-hit bin masses must sum to at most one")
+    counts = rows["sample_p"] * cfg.size
+    if not np.allclose(counts, np.rint(counts), atol=1e-8, rtol=0):
+        raise ValueError("Sampled hits disagree with the reported batch size")
     return cfg, rows, edges, grid, locations
 
 

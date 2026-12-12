@@ -11,17 +11,20 @@ from pathlib import Path
 import numpy as np
 
 from . import bounds, confirm, void_bound, void_confirm
+from .confirmation_data import read
 from .path_moments import HALO_BATCHES, SIZE
 
 CASES = ("halo", "void", "turn")
 TAIL_RISK = 0.05 / (2 * len(CASES))
 
 
-def radius(n, variance, width):
+def radius(n, variance, width, *, tail_risk=TAIL_RISK):
     """One-sided theorem applied to a score of known full range width."""
     if n < 2 or variance < 0 or width <= 0 or not np.isfinite([n, variance, width]).all():
         raise ValueError("Invalid count, sample variance or range")
-    log = np.log(2 / TAIL_RISK)
+    if not 0 < tail_risk < 1:
+        raise ValueError("Tail risk must lie in (0,1)")
+    log = np.log(2 / tail_risk)
     return np.sqrt(2 * variance * log / n) + 7 * width * log / (3 * (n - 1))
 
 
@@ -53,24 +56,26 @@ def report(directory):
     scores = np.genfromtxt(
         directory / "path-moments.csv", delimiter=",", names=True, dtype=None, encoding="ascii"
     )
-    if len(scores) != HALO_BATCHES + 2 * void_confirm.BATCHES:
+    if (
+        scores.dtype.names != ("case", "batch", "n", "mean", "mean_square")
+        or scores.size != HALO_BATCHES + 2 * void_confirm.BATCHES
+    ):
         raise ValueError("Incomplete or duplicate replay")
     results = {}
     for case in CASES:
         s = scores[scores["case"] == case]
         width, lower, upper = corrections(case)
         halo = case == "halo"
-        reference = np.genfromtxt(
+        reference = read(
             directory / ("confirmation.csv" if halo else "exits/check.csv"),
-            names=True,
-            delimiter=",",
+            halo=halo,
         )
         target = reference["d2" if halo else case + "_d2"]
         indices = np.arange(HALO_BATCHES if halo else void_confirm.BATCHES)
         if (
             not np.array_equal(indices, s["batch"])
             or not np.array_equal(indices, reference["batch"])
-            or not (s["n"] == SIZE).all()
+            or not (s["n"] == (SIZE if halo else void_confirm.SIZE)).all()
             or not np.allclose(s["mean"], target, rtol=6e-12, atol=1e-15)
             or not np.isfinite(s["mean_square"]).all()
             or np.any(s["mean_square"] < s["mean"] ** 2)
