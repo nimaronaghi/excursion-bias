@@ -347,7 +347,7 @@ for n in (128, 256, 512, 1024):
 
 The difference between aggregate counts and particle-level assignment is especially clear in [Wisłocka et al. (2025)](https://arxiv.org/abs/2503.07735). Their simulations with smoothed initial conditions show roughly 0.4–0.8 dex scatter in final halo mass at a fixed first-accretion smoothing scale. Even excellent first-hit statistics cannot settle that mapping.
 
-Extensions also change which event is relevant. [Sheth & van de Weygaert (2004)](https://arxiv.org/abs/astro-ph/0311260) require competition between two barriers for voids. [Furlanetto, Zaldarriaga & Hernquist (2004)](https://arxiv.org/abs/astro-ph/0403697) relate ionized regions to a scale-dependent ionization criterion. [Lam & Li (2012)](https://arxiv.org/abs/1205.0059) investigate the role of correlated steps for environment-dependent collapse in modified gravity. Adapting this benchmark to any of these problems would require a new treatment of the event and the barrier.
+Extensions also change which event is relevant. [Sheth & van de Weygaert (2004)](https://arxiv.org/abs/astro-ph/0311260) require competition between two barriers for voids. [Furlanetto, Zaldarriaga & Hernquist (2004)](https://arxiv.org/abs/astro-ph/0403697) relate ionized regions to a scale-dependent ionization criterion. [Lam & Li (2012)](https://arxiv.org/abs/1205.0059) investigate the role of correlated steps for environment-dependent collapse in modified gravity. The [void experiment](voids.md) extends the shared-intercept estimator to the first of two competing exits. A moving or environment-dependent barrier would require a separate analysis.
 
 ### Scope and source selection
 

@@ -19,6 +19,8 @@ Write $p(B)$ for the probability of a first crossing in this bin. Because $p>0$,
 
 Run `python -m excursion_bias.bounds` for the unrounded calculation. The deterministic allowances bound a difference of population derivatives. The sampling allowance uses the observed standard error of 128 independent batch means. Three standard errors are a sensitivity check with a normal approximation, **not a finite-sample coverage guarantee**. Floating-point evaluation uses ordinary double precision.
 
+A separate [finite-sample calculation](confidence.md) uses per-path second moments and both tails. It keeps the deterministic monitoring correction and replaces the three-error heuristic.
+
 ## 1. Account for misses after a positive start
 
 At each endpoint $s$, compare continuous and discrete monitoring over $[a,s]$, with $a=1/8$ and the starting height included in both hit events. Count upward crossings **after** the starting node. Let $M$ indicate a continuous hit but no sampled hit, and let $L$ be the continuous upcrossing count minus the sampled upcrossing count. Each upward transition at sample times requires a distinct intervening crossing. Therefore

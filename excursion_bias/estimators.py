@@ -18,7 +18,10 @@ def integrated(maxima, barrier, variance):
     pdf = np.exp(-0.5 * z**2) / np.sqrt(2 * np.pi)
     # Use survival differences in the upper tail, CDF differences in the lower.
     mass = np.where(z[1:] > 0, np.diff(ndtr(-z), axis=0), -np.diff(ndtr(z), axis=0))
-    return mass, np.diff(pdf, axis=0) / np.sqrt(variance), np.diff(z * pdf, axis=0) / variance
+    # A -infinity initial maximum is a useful sentinel for a bin starting
+    # before monitoring. The limit of z phi(z) is zero at either infinity.
+    weighted = np.multiply(z, pdf, out=np.zeros_like(pdf), where=pdf != 0)
+    return mass, np.diff(pdf, axis=0) / np.sqrt(variance), np.diff(weighted, axis=0) / variance
 
 
 def projection(anchor: float, environment: float):

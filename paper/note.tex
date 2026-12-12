@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,graphicx,geometry,booktabs,xcolor,hyperref}
+\geometry{left=17mm,right=17mm,top=15mm,bottom=15mm}
+\definecolor{ink}{HTML}{151D28}
+\definecolor{sea}{HTML}{006888}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={First crossings and quadratic bias in correlated density walks},
+ pdfauthor={Nima Ronaghi}}
+\graphicspath{{results/}{../results/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\home}{https://github.com/nimaronaghi/excursion-bias}
+\newcommand{\refdoc}[2]{\href{\home/blob/main/docs/#1.md}{#2}}
+\newcommand{\startpage}[2]{%
+ {\color{sea}\sffamily\small\bfseries EXCURSION BIAS \hfill #1}\par
+ \vspace{2mm}{\color{sea}\hrule height .6pt}\vspace{3mm}
+ {\fontsize{19}{22}\selectfont\bfseries #2\par}\vspace{1mm}}
+\newcommand{\finish}[1]{\vfill
+ {\color{sea}\hrule height .4pt}\vspace{1mm}
+ {\small\sffamily\href{\home}{nimaronaghi/excursion-bias}\hfill #1\hfill \thepage\ / 6}\par\newpage}
+\newcommand{\plate}[3]{%
+ \par\smallskip\noindent\includegraphics[width=\linewidth]{#1.pdf}\par
+ \begingroup\small\textbf{\color{sea}Figure #2.}\enspace #3\par\endgroup\medskip}
+\newcommand{\subhead}[1]{\par\smallskip{\large\bfseries\color{sea}#1}\par}
+\newcommand{\Lagr}{\mathrm L}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\color{ink}
+\startpage{01\quad FIRST PASSAGE}{First crossings and quadratic bias in correlated walks}
+{\large Nima Ronaghi\quad $\cdot$\quad Research software note\quad $\cdot$\quad December 2026}\par
+Counting returns can reverse the sign of quadratic halo bias. For void candidates the sign depends on when a surrounding cloud disqualifies a walk. We test both effects using correlated Gaussian paths and Brownian controls.
+
+\plate{haloes}{1}{\textbf{First passage through the collapse barrier.} At a fixed position, decreasing the smoothing radius increases the variance $S$. Panels (a,b) mark the first upcrossing of one of 256 illustrative paths per filter. A diamond marks a return in (b). In (c,d) each bar is the fraction of all walks hitting in that bin divided by $\Delta S=0.25$. Left, 2,097,152 Brownian paths and the reflection law. Right, 4,194,304 top-hat walks, their conditional first-hit estimate and the expected count of all upcrossings. Panels (e,f) show bin-matched differences in standard errors, using paired batches on the right. All axes are dimensionless.}
+
+\subhead{One spectrum, two covariance laws}
+The density contrast $\delta=(\rho-\bar\rho)/\bar\rho$ is a linearly extrapolated Gaussian field.
+For $P(k)\propto k^{-2}$, put $m=\min(s,t)$ and $M=\max(s,t)$. Then
+\[
+ C(s,t)=\langle\delta(s)\delta(t)\rangle
+ =\begin{cases}
+ m &\text{sharp Fourier cutoff},\\[2pt]
+ \tfrac14 m[5-(m/M)^2] &\text{spherical top hat in real space}.
+ \end{cases}
+\]
+The cutoff adds independent modes. The top hat reweights earlier modes. The Brownian first-hit density is
+$h_B(S)=B\exp[-B^2/(2S)]/\sqrt{2\pi S^3}$ for $B>0$.
+The new plots follow the example of \href{https://arxiv.org/pdf/1802.04207\#page=2}{Nikakhtar et al.\ (2018), Fig.~1}.
+\finish{\refdoc{equations}{Window functions and derivations}}
+
+\startpage{02\quad HALO RESPONSE}{Counting returns can reverse the curvature}
+Let $p(B)$ count trajectories whose first crossing occurs in a fixed interval of variance.
+A uniform density shift $\Delta$ is equivalent to lowering the barrier by $\Delta$. The dimensionless Lagrangian coefficients are derivatives of the relative abundance,
+\[
+ \frac{p(B-\Delta)}{p(B)}=1+b_1^{\Lagr}\Delta+\tfrac12 b_2^{\Lagr}\Delta^2+O(\Delta^3),
+ \qquad b_n^{\Lagr}=\frac{(-1)^n\partial_B^np}{p}.
+\]
+The second derivative of $\ln p$ would subtract $(b_1^{\Lagr})^2$. All derivatives here hold the bin edges fixed.
+
+\plate{quadratic}{2}{\textbf{Quadratic response to a background shift.} At $B=1.686$, each point in (a) represents a full bin at its geometric centre. The highlighted bin is expanded in (b). Error bars span $1.96$ Monte Carlo standard errors on each side. Triangles give the Rice count, squares the independent-crossing approximation of Hertz and circles the first-hit measurement. A diamond marks the independent finer-grid check.}
+
+\subhead{From a slope to a first hit}
+Write $v=\dd\delta/\dd S$ and $\nu=B/\sqrt S$. For the top hat, the slope at a given height is Gaussian (mean, variance).
+The positive flux weights the joint density by the width $v\,\dd S$ of the strip that crosses in the next interval.
+With standard normal density $\phi$ and cumulative distribution $\Phi$,
+\begin{align*}
+ v\mid\delta=B &\sim \mathcal N\!\left(\frac{B}{2S},\frac{5}{4S}\right),\\
+ 2S n_+(S)&=2S\int_0^\infty v\,p_{\delta,v}(B,v)\,\dd v\\
+ &=\phi(\nu)\left[\nu\Phi(\nu/\sqrt5)+\sqrt5\,\phi(\nu/\sqrt5)\right].
+\end{align*}
+Hertz multiplies this rate by $\exp[-\int_0^S n_+(s)\,\dd s]$ to model survival.
+The pair-based Stratonovich closure is \refdoc{equations}{described separately} and is not evaluated here. The measured first-hit probability in $(1,1.5]$ is $0.044945$. Counting returns gives $0.046858$, about $4.3\%$ higher. The quadratic response changes from $-0.07475\pm0.00629$ to $+0.14618$.
+
+The bin was selected after inspection. A fresh sample on a linear mesh gave $-0.08244\pm0.01006$.
+Combining a \refdoc{confidence}{finite-sample bound} with the \refdoc{curvature}{monitoring analysis} gives an interval of $[-0.006170,-0.001218]$ for the unnormalized curvature $p''$ in this bin. The calculation covers the halo and both void confirmation targets jointly.
+\finish{\refdoc{notebook}{Thesis recurrence and notebook calculation}}
+
+\startpage{03\quad CONDITIONAL MONTE CARLO}{Integrating the shared Gaussian shift}
+For Brownian motion $W$ and $K=\sqrt{15/8}$, the following kernel generates the top-hat covariance exactly at the observed nodes. The pair $(X,J)$ has Markov transitions even though the height alone retains memory.
+\[
+ X(S)=KW(S),\qquad J(S)=K\!\int_0^S(u/S)^2\,\dd W(u),\qquad\delta(S)=X(S)-J(S).
+\]
+At the first monitored scale $a$, the intercept $A=X(a)-5J(a)/3$ is independent of $J(a)$ and all later innovations. Its variance is $V=5a/6$. Write each height as $A+x(S)$. At fixed residual path $x$, a shift moves every height equally.
+
+\plate{precision}{3}{\textbf{Response and precision across ten variance bins.} In (a) and (b) the points represent full bins, with $1.96$ standard errors on either side of each simulated response. Lines guide the eye. In (c) the error of the sampled Gaussian score is divided by the error after integrating out $A$ on the same residual walks. Horizontal spans show bin widths. Values above unity favour integration. This is a precision comparison at fixed sample size.}
+
+For residual maxima $M_l,M_r$ through two bin edges, the hit interval is
+$B-M_r\le A<B-M_l$. Put $z_i=(B-M_i)/\sqrt V$. The conditional probability and shift derivatives are
+\[
+ w=\Phi(z_l)-\Phi(z_r),\quad
+ w'=\frac{\phi(z_r)-\phi(z_l)}{\sqrt V},\quad
+ w''=\frac{z_r\phi(z_r)-z_l\phi(z_l)}{V}.
+\]
+Averaging before taking ratios gives $b_2^{\Lagr}=\overline{w''}/\bar w$.
+The median error ratio is $4.18$ at $a=0.125$ and $4.82$ at $a=0.0625$. Both errors grow for earlier starts. A \refdoc{method}{scaling estimate} suggests $a^{-3/4}$ for integrated curvature versus $a^{-1}$ for the sampled score, at fixed sample size.
+\finish{\refdoc{method}{Sampler and conditional estimators}}
+
+\startpage{04\quad VOID SELECTION}{Which lower crossings survive a surrounding cloud?}
+The Sharif MSc defense proposed measuring bias in voids. Accept the first hit of $-d$ only if it precedes the first hit of $+c$. An earlier upper hit assigns a larger surrounding patch to collapse.
+
+\plate{voids}{4}{\textbf{First downcrossing before collapse.} Black paths reach $-2.81$ before $+1.686$. Orange paths are vetoed at the upper wall. Panels (c,d) use all initial walks in Fig.~1, including censored paths in the denominator. The dashed comparison drops the veto. Solid curves give the Brownian solution (left) and integrated estimate (right). Panels (e,f) show residuals as in Fig.~1, omitting the empty first bin.}
+
+\subhead{An absorbing interval in the common intercept}
+Start with all intercepts. At each node shrink the surviving interval $(l,h)$ using the residual $x$,
+\[
+ l'=\max\{l,\min(-d-x,h)\},\qquad
+ h'=\min\{h,\max(c-x,l')\}.
+\]
+When $l'=h'$ the partition freezes. All intercepts below the split exited first through the lower wall. Thus for $z=l/\sqrt V$ at a horizon $T$, the conditional cumulative weight and its two shift derivatives are
+\[
+ w_-=\Phi(z),\qquad w_-'=-\phi(z)/\sqrt V,\qquad w_-''=-z\phi(z)/V.
+\]
+By $T=20$, the veto removes $7.50\pm0.02\%$ of top-hat candidates versus $30.06\%$ for Brownian motion, consistent with \href{https://arxiv.org/abs/1106.2041}{Paranjape, Lam \& Sheth}. Using \href{https://arxiv.org/abs/1304.6087}{the revised depth $2.717$} raises the accepted top-hat fraction by $3.075\%$ relative to $d=2.81$.
+\finish{\refdoc{void-review}{Void physics and the threshold convention}}
+
+\startpage{05\quad TWO-BARRIER BIAS}{A sign test for memory in the walk}
+For a Brownian walk the distance to the lower wall becomes $d+\Delta$ under a uniform shift. The width $L=d+c$ is unchanged. The lower flux $f_-$ satisfies the backward heat equation in the starting distance. For the cumulative event $p_-(T)=\Pr(\tau_-\le T,\tau_-<\tau_+)$ this gives
+\[
+ p_-(T)\,b_2^{\Lagr}(\le T)
+ =\int_0^T\partial_d^2 f_-(s;d,L)\,\dd s=2 f_-(T;d,L)>0.
+\]
+Brownian positivity requires a cumulative horizon starting at zero. The top-hat comparison at 20 establishes no asymptotic sign difference.
+
+\plate{void-response}{5}{\textbf{The upper barrier controls the response.} Rows show the percentage rejected among single-wall candidates, the linear response and the quadratic response. All are cumulative through $T$. The left column uses Brownian theory. The right uses the same residual paths for all thresholds, with pointwise $1.96$-standard-error bands, often narrower than the lines. The lower wall stays at $-2.81$. Adjacent horizons are strongly correlated.}
+
+At $T=20$, lowering $c$ from $1.686$ to $1.06$ changes the top-hat quadratic response from $+0.0358\pm0.0021$ to $-0.0944\pm0.0025$. The extra veto removes $3.55\%$ of all walks, a subset with $b_2^{\Lagr}=1.070\pm0.021$.
+
+A fresh 6,401-node run gives intervals for $p_-''$ of $[0.000612,0.018249]$ and $[-0.040862,-0.012851]$. They combine \refdoc{void-bound}{monitoring allowances} and \refdoc{confidence}{empirical Bernstein bounds} at joint 95\% confidence across three fixed targets under ideal independent sampling. Numerical and physical model errors are excluded.
+\finish{\refdoc{voids}{Estimates and independent checks}}
+
+\startpage{06\quad SEPARATED RETURNS}{A second downcrossing is a different experiment}
+Brownian paths revisit a touched level arbitrarily soon. To define a reproducible second passage, require a full return to the mean before counting a new downcrossing. For this diagnostic alone, drop the upper veto. A path qualifies when it completes
+\[
+ 0 \longrightarrow -d \longrightarrow 0 \longrightarrow -d .
+\]
+By the strong Markov property, successive Brownian passage times are independent. Each leg has Laplace transform $\exp(-d\sqrt{2\lambda})$. Their sum therefore has the first-passage law at distance $3d$.
+
+\plate{repeats}{6}{\textbf{Completion of a separated return.} The top-hat example in (a) marks the three stopping times. In (b), both filters share one logarithmic density scale. Bins have unit width in variance. Bars give pointwise 95\% Wilson intervals. Downward triangles mark upper endpoints for zero hits. The solid curve is $h_{3d}$ with $d=2.81$ and no fitted parameters.}
+
+The Brownian calculation predicts $5.943\%$ completion by $S=20$.
+The simulation gives 124,229 of 2,097,152. The monitored top-hat walk yields just 654 of 4,194,304 ($0.0156\%$).
+Its slope persists across each crossing, so restarting at the same height with an independent slope would change the process. This comparison depends on the reset level and has no void-count interpretation.
+
+\subhead{Scope and reproducibility}
+These are dimensionless, one-position Lagrangian statistics for one Gaussian spectrum. Predicting observed void counts requires a radius mapping, tracer model and finder. The \refdoc{literature}{literature review}, \refdoc{reproduce}{commands}, batch tables and tests accompany this note. The study extends Nima Ronaghi's 2018 Sharif MSc research with AI-assisted analysis and software development. It has not undergone journal peer review.
+\finish{\refdoc{figures}{Figure sources and captions}}
+\end{document}

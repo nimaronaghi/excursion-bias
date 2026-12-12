@@ -18,11 +18,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install ".[dev,plots]"
+      - name: Replay with the recorded numerical versions
+        if: matrix.python == '3.12'
+        run: python -m pip install -r requirements-replay.txt ".[dev,plots]"
+      - name: Exercise the supported dependency ranges
+        if: matrix.python != '3.12'
+        run: python -m pip install ".[dev,plots]"
       - run: ruff check excursion_bias tests
       - run: ruff format --check excursion_bias tests
       - run: python -m unittest discover -s tests -v
       - run: python -m excursion_bias.bounds
-      - run: python -m excursion_bias.figures
+      - run: python -m excursion_bias.legacy
+      - run: python -m excursion_bias.void_bound
+      - run: python -m excursion_bias.confidence
+      - name: Regenerate tables and plots outside the archived results
+        run: |
+          python -c "import shutil; shutil.copytree('results', 'runs/replay', ignore=shutil.ignore_patterns('*.pdf', '*.png'))"
+          python -m excursion_bias.void_stats runs/replay/exits
+          python -m excursion_bias.figures runs/replay
+          git diff --exit-code -- results
       - run: excursion-bias runs/ci --size 2048 --batches 4 --step 0.06
       - run: python -m excursion_bias.analyze runs/ci

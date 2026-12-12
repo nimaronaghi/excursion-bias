@@ -1,5 +1,6 @@
-"""Redraw both figures from the published numeric tables, without resimulation."""
+"""Rebuild six publication plates from the included results."""
 
+import argparse
 from pathlib import Path
 
 import matplotlib
@@ -7,210 +8,262 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.lines import Line2D
-from matplotlib.ticker import NullLocator
+from matplotlib.ticker import AutoMinorLocator, LogLocator, NullFormatter, NullLocator
 
 from .bounds import report
+from .plates import (
+    BLUE,
+    INK,
+    ORANGE,
+    PALE,
+    STYLE,
+    VARIANCE,
+    VIOLET,
+    WIDTH,
+    heading,
+    passage,
+    repeats,
+    save,
+)
+from .void_stats import contrast, estimates, exact, moments, read, se
 
-INK, SUB, PALE = "#132d41", "#506679", "#dce5ea"
-TEAL, ORANGE, PLUM = "#006c70", "#bf4b16", "#6754a1"
-STYLES = [
+MODELS = [
     ("upcrossing_", "All upcrossings", ORANGE, "--", "^"),
-    ("hertz_", "Hertz", PLUM, ":", "s"),
-    ("", "First crossing", TEAL, "-", "o"),
+    ("hertz_", "Hertz", VIOLET, (0, (4, 2, 1, 2)), "s"),
+    ("", "First hit", BLUE, "-", "o"),
 ]
 
 
-def style(ax):
-    ax.spines[:].set_visible(False)
-    ax.tick_params(length=0, pad=7, labelcolor=SUB, labelsize=10.5)
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color=PALE, linewidth=0.9)
-    ax.axhline(0, color="#8198a8", lw=1.15)
+def log_axis(ax, start=0.5):
+    ticks = [x for x in (0.5, 1, 2, 4, 8, 16) if x >= start]
+    ax.set_xscale("log")
+    ax.set_xlim(start, 20)
+    ax.set_xticks(ticks, [f"{x:g}" for x in ticks])
+    ax.xaxis.set_minor_locator(LogLocator(base=2, subs=(1.25, 1.5, 1.75)))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlabel(VARIANCE)
 
 
-def label(fig, x, y, message, size=12, color=INK, weight="normal"):
-    fig.text(x, y, message, fontsize=size, color=color, weight=weight, va="top")
-
-
-def response(ax, data, key, start):
-    style(ax)
-    xs = np.sqrt(data["lo"] * data["hi"])[start:]
-    for prefix, _, color, ls, marker in STYLES:
-        y = data[prefix + key][start:]
+def response(ax, data, key):
+    ax.axhline(0, lw=0.68, ls=":", color=INK, zorder=0)
+    x = np.sqrt(data["lo"] * data["hi"])
+    for prefix, name, color, ls, marker in MODELS:
+        y = data[prefix + key]
         ax.plot(
-            xs,
+            x,
             y,
             color=color,
+            ms=3.5,
             marker=marker,
-            linestyle=ls,
-            lw=2.1,
-            markersize=7,
-            markeredgecolor="white",
-            markeredgewidth=0.8,
+            ls=ls,
+            lw=1.13,
+            mfc="white",
+            mew=0.95,
+            label=name,
         )
         if not prefix:
             ax.errorbar(
-                xs,
+                x,
                 y,
-                yerr=1.96 * data[key + "_se"][start:],
+                1.96 * data[key + "_se"],
                 fmt="none",
-                color=TEAL,
-                capsize=2.8,
-                lw=1.5,
+                ecolor=BLUE,
+                capsize=1.15,
+                elinewidth=0.85,
+                capthick=0.75,
+                zorder=4,
             )
-    ax.set_xscale("log")
-    ticks = [1, 2, 4, 8, 16]
-    if not start:
-        ticks.insert(0, 0.5)
-    ax.set_xticks(ticks, labels=[str(i) for i in ticks])
-    ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_xlim(ticks[0], 20)
-    ax.set_xlabel("Variance  S", color=SUB, labelpad=10, fontsize=11)
+    log_axis(ax, data["lo"][0])
+    ax.set_ylabel(r"$b_{" + key[1] + r"}^{\rm L}$")
 
 
-def draw(directory):
-    directory = Path(directory)
-    data = np.genfromtxt(directory / "main" / "summary.csv", names=True, delimiter=",")
-    check = report(directory / "confirmation.csv")
-    fig = plt.figure(figsize=(12, 5.75))
-    label(
-        fig,
-        0.054,
-        0.952,
-        "The sign of the quadratic response depends on which crossings count",
-        18,
-        weight="bold",
-    )
-    label(
-        fig,
-        0.055,
-        0.877,
-        "Real-space top hat    /    P(k) ∝ k⁻²    /    Constant barrier 1.686",
-        12,
-        SUB,
-    )
-    ax = fig.add_axes([0.078, 0.198, 0.45, 0.495])
-    response(ax, data, "b2", 1)
-    ax.set_ylim(-0.69, 0.225)
-    ax.set_yticks([-0.6, -0.4, -0.2, 0, 0.2])
-    ax.set_title(
-        "Quadratic Lagrangian bias", loc="left", color=INK, weight="bold", pad=18, fontsize=13
-    )
-    ax.axvspan(1, 1.5, color="#edf5f4", zorder=-5)
-    right = fig.add_axes([0.603, 0.198, 0.355, 0.495])
-    right.set_title(
-        "Inside the shaded bin   ·   1 < S ≤ 1.5",
-        loc="left",
-        color=INK,
-        weight="bold",
-        pad=18,
-        fontsize=13,
-    )
-    right.set_xlim(-0.39, 0.24)
-    right.set_ylim(-0.5, 3.76)
-    right.spines[:].set_visible(False)
-    right.set_xticks([-0.3, -0.2, -0.1, 0, 0.1, 0.2])
-    right.set_yticks([])
-    right.tick_params(length=0, labelcolor=SUB, labelsize=10.5, pad=7)
-    right.axvline(0, color="#8198a8", lw=1.1)
-    right.set_xlabel(
-        "Quadratic response  $b_2^{\\mathrm{L}}$", color=SUB, labelpad=9, fontsize=11
-    )
+def quadratic(root, data):
+    check = report(root / "confirmation.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH, 2.95), width_ratios=[1.42, 1])
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.88, bottom=0.17, wspace=0.4)
+    heading(a, "a", "Quadratic response")
+    a.axvspan(1, 1.5, color=PALE, zorder=-2)
+    response(a, data[1:], "b2")
+    a.set_ylim(-0.7, 0.24)
+    a.set_yticks([-0.6, -0.4, -0.2, 0, 0.2])
+    a.legend(loc="upper right", labelspacing=0.2, handlelength=2.2, handletextpad=0.6)
+    heading(b, "b", r"Selected bin, $1<S\leq 1.5$")
+    b.set_xlim(-0.39, 0.22)
+    b.set_ylim(-0.55, 3.6)
+    b.set_xticks([-0.3, -0.2, -0.1, 0, 0.1, 0.2])
+    b.axvline(0, lw=0.8, ls=":", color=INK)
     rows = [
-        (name, data[prefix + "b2"][1], 0 if prefix else data["b2_se"][1], color, mark)
-        for prefix, name, color, _, mark in STYLES
+        (name, data[prefix + "b2"][1], 0 if prefix else data["b2_se"][1], color, marker)
+        for prefix, name, color, _, marker in MODELS
     ]
     rows.append(("Finer grid", check["b2"], check["b2_se"], INK, "D"))
-    for j, (name, x, error, color, marker) in enumerate(rows):
+    for j, (_, x, err, color, marker) in enumerate(rows):
         y = 3 - j
-        right.hlines(y, -0.39, 0.24, color=PALE, lw=0.9)
-        right.text(
-            -0.386,
-            y + 0.25,
-            name,
-            fontsize=11,
-            weight="bold",
-            color=color,
-            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5},
-        )
-        right.text(
-            0.23, y + 0.25, f"{x:+.3f}".replace("-", "−"), ha="right", color=color, fontsize=11
-        )
-        right.errorbar(
+        b.errorbar(
             x,
             y,
-            xerr=1.96 * error if error else None,
+            xerr=1.96 * err if err else None,
             fmt=marker,
-            ms=7.5,
-            capsize=4,
-            lw=2,
+            ms=2.7 if err else 4.5,
+            mew=1,
+            mfc="white",
             color=color,
+            capsize=3,
         )
-    label(
-        fig,
-        0.055,
-        0.059,
-        "Points show bin averages. Connecting lines guide the eye. Bars show approximate 95% Monte Carlo intervals.",
-        10.4,
-        SUB,
-    )
-    fig.savefig(directory / "quadratic.png", dpi=170, facecolor="white")
-    plt.close(fig)
+        b.text(
+            x, y + 0.25, f"{x:+.3f}".replace("-", "−"), color=color, ha="center", fontsize=8.5
+        )
+    b.set_yticks(range(4), [r[0] for r in rows[::-1]])
+    b.yaxis.set_minor_locator(NullLocator())
+    b.xaxis.set_minor_locator(AutoMinorLocator(2))
+    b.tick_params(axis="y", length=0)
+    b.set_xlabel(r"$b_2^{\rm L}$")
+    save(fig, root, "quadratic")
 
-    fig = plt.figure(figsize=(12, 7.5))
-    label(
-        fig, 0.056, 0.961, "First crossings across the full variance range", 19, weight="bold"
+
+def precision(root, data):
+    fig = plt.figure(figsize=(WIDTH, 4.95))
+    gs = fig.add_gridspec(
+        2,
+        2,
+        left=0.09,
+        right=0.98,
+        bottom=0.105,
+        top=0.86,
+        wspace=0.265,
+        hspace=0.52,
+        height_ratios=[1.42, 1],
     )
-    legend = [
-        Line2D([], [], color=c, linestyle=ls, marker=m, label=name, lw=2)
-        for _, name, c, ls, m in STYLES
-    ]
-    fig.legend(
-        handles=legend,
-        loc="upper left",
-        bbox_to_anchor=(0.047, 0.91),
-        ncol=3,
-        frameon=False,
-        fontsize=11,
-        labelcolor=INK,
-    )
-    for i, (key, title) in enumerate([("b1", "Linear response"), ("b2", "Quadratic response")]):
-        ax = fig.add_axes([0.086 + i * 0.482, 0.48, 0.388, 0.288])
-        response(ax, data, key, 0)
-        ax.set_title(title, loc="left", color=INK, weight="bold", fontsize=13, pad=10)
-    label(
-        fig,
-        0.056,
-        0.35,
-        "Gain in precision from integrating the common mode",
-        14,
-        weight="bold",
-    )
-    ax = fig.add_axes([0.087, 0.121, 0.87, 0.16])
-    style(ax)
-    x = np.arange(len(data))
-    for j, (key, color, title) in enumerate([("b1", SUB, "Linear"), ("b2", TEAL, "Quadratic")]):
+    for i, key in enumerate(("b1", "b2")):
+        ax = fig.add_subplot(gs[0, i])
+        heading(ax, "ab"[i], ["Linear response", "Quadratic response"][i])
+        response(ax, data, key)
+        if i == 0:
+            fig.legend(
+                *ax.get_legend_handles_labels(),
+                ncol=3,
+                loc="upper center",
+                bbox_to_anchor=(0.53, 0.99),
+                handlelength=2.7,
+                columnspacing=2.8,
+            )
+    ax = fig.add_subplot(gs[1, :])
+    heading(ax, "c", "Precision gain from integrating the common mode")
+    for key, label, col, marker, ls in [
+        ("b1", "Linear", "#267462", "D", "--"),
+        ("b2", "Quadratic", INK, "P", "-"),
+    ]:
         gain = data["sample_" + key + "_se"] / data[key + "_se"]
-        ax.bar(x + (j - 0.5) * 0.38, gain, width=0.35, color=color, label=title)
-    ax.set_xticks(x, labels=[f"{lo:g}–{hi:g}" for lo, hi in zip(data["lo"], data["hi"])])
-    ax.set_yticks([0, 2, 4, 6])
-    ax.set_ylabel("SE ratio", color=SUB)
-    ax.set_xlim(-0.55, len(data) - 0.45)
-    ax.legend(
-        loc="lower right", bbox_to_anchor=(1, 1.02), ncol=2, frameon=False, labelcolor=INK
+        x = np.sqrt(data["lo"] * data["hi"])
+        ax.hlines(gain, data["lo"], data["hi"], colors=col, lw=1.05, linestyles=ls)
+        ax.plot(x, gain, marker=marker, ms=4.3, color=col, label=label, ls="none")
+    ax.set_ylabel(r"$\mathrm{SE}_{\rm sampled}/\mathrm{SE}_{\rm integrated}$")
+    ax.axhline(1, color=INK, ls=":", lw=0.7)
+    ax.set_ylim(0.5, 7.5)
+    ax.set_yticks([1, 3, 5, 7])
+    log_axis(ax)
+    ax.legend(loc="upper right", ncol=2, handletextpad=0.5, columnspacing=1.2)
+    save(fig, root, "precision")
+
+
+def void_response(root):
+    data, _ = read(root / "exits", "top")
+    edges = np.r_[0, np.arange(4, 20.1, 0.5)]
+    fig, axes = plt.subplots(3, 2, figsize=(WIDTH, 5.85), sharex=True, sharey="row")
+    fig.subplots_adjust(
+        left=0.107, right=0.981, bottom=0.085, top=0.86, wspace=0.075, hspace=0.115
     )
-    label(
-        fig,
-        0.056,
-        0.047,
-        "Each bar divides the sampled estimator’s standard error by the integrated estimator’s error in the same S bin.",
-        10.5,
-        SUB,
+    configs = [
+        ("lower", "No upper veto", VIOLET, ":", "s"),
+        ("void", r"Collapse ($c=1.686$)", BLUE, "-", "o"),
+        ("turn", r"Turnaround ($c=1.06$)", ORANGE, "--", "^"),
+    ]
+    for col in range(2):
+        a, b, c = axes[:, col]
+        heading(a, "ab"[col], "Real-space top hat" if col else r"Sharp $k$")
+
+        def cumulative(case, top=col):
+            if top:
+                return moments(data, case, edges).cumsum(-1)
+            return np.repeat(exact(edges, case)[:, None, :], 2, axis=1).cumsum(-1)
+
+        lower = cumulative("lower")
+        for case, label, color, ls, marker in configs:
+            m = cumulative(case)
+            val, inf = estimates(m)
+            ref, err = contrast(m, lower)
+            for j, ax in enumerate((a, b, c)):
+                y = -100 * ref[0] if j == 0 else val[j]
+                dy = 100 * err[0] if j == 0 else se(inf)[j]
+                if not j and case == "lower":
+                    continue
+                ax.plot(
+                    edges[1:],
+                    y,
+                    color=color,
+                    ls=ls,
+                    label=label,
+                    lw=1.25,
+                    marker=marker if col else None,
+                    markevery=4,
+                    ms=3.2,
+                    mfc="white",
+                )
+                if col:
+                    ax.fill_between(
+                        edges[1:], y - 1.96 * dy, y + 1.96 * dy, color=color, alpha=0.22, lw=0
+                    )
+        for ax in (a, b, c):
+            ax.set_xticks(range(4, 21, 4))
+            ax.xaxis.set_minor_locator(AutoMinorLocator(4))
+            ax.set_xlim(3.45, 20.55)
+        a.axhline(0, color=INK, lw=0.68, ls=":", zorder=0)
+        for letter, axis in zip(("ce", "df")[col], (b, c)):
+            axis.text(
+                0.89 if axis is c else 0.032,
+                0.91,
+                r"$\mathbf{(" + letter + r")}$",
+                transform=axis.transAxes,
+                va="top",
+            )
+        a.set_ylim(-2, 52)
+        a.set_yticks(range(0, 51, 10))
+        b.set_ylim(-1.21, -0.19)
+        b.set_yticks([-0.2, -0.4, -0.6, -0.8, -1, -1.2])
+        b.set_ylim(-1.26, -0.15)
+        c.axhline(0, lw=0.75, ls=":", color=INK, zorder=0)
+        c.set_ylim(-0.15, 0.85)
+        c.set_yticks([-0.1, 0, 0.2, 0.4, 0.6, 0.8])
+        c.yaxis.set_minor_locator(NullLocator())
+        c.set_xlabel(r"Variance horizon, $T$")
+    for ax, label in zip(
+        axes[:, 0], ["Vetoed fraction (%)", r"$b_1^{\rm L}(\leq T)$", r"$b_2^{\rm L}(\leq T)$"]
+    ):
+        ax.set_ylabel(label)
+    fig.legend(
+        *axes[1, 1].get_legend_handles_labels(),
+        loc="upper center",
+        bbox_to_anchor=(0.54, 0.98),
+        ncol=3,
+        handlelength=2.6,
+        columnspacing=2.2,
     )
-    fig.savefig(directory / "precision.png", dpi=165, facecolor="white")
-    plt.close(fig)
+    save(fig, root, "void-response")
+
+
+def draw(directory="results"):
+    root = Path(directory)
+    with plt.rc_context(STYLE):
+        data = np.genfromtxt(root / "main" / "summary.csv", names=True, delimiter=",")
+        quadratic(root, data)
+        precision(root, data)
+        passage(root)
+        passage(root, void=True)
+        void_response(root)
+        repeats(root)
 
 
 if __name__ == "__main__":
-    draw("results")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", nargs="?", default="results")
+    draw(parser.parse_args().directory)

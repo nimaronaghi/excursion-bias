@@ -9,6 +9,7 @@ This project continues Nima Ronaghi's MSc research at Sharif University of Techn
 | Source | Question it addressed | What is carried forward |
 |---|---|---|
 | June 2018 whiteboard and notebook | How does a survival factor change bias? Can the linear result yield the quadratic one? | The derivative recurrence and a check of its scaling variables |
+| Chapter 4, equations 4.23–4.26 and figures 4.4–4.5 | Which downcrossings survive a surrounding cloud? | [Two signed barriers](equations.md#5-which-boundary-wins) and [bias in voids](voids.md), proposed in the conclusion and on the final defense slide |
 | Chapter 6, equations 6.45–6.54 | Barrier derivatives, Hertz survival and Hermite-weighted bias | Separate uniform shifts and smoothed environments |
 | Chapter 7, equations 7.2–7.4 and figures 7.6–7.9 | Constructing correlated paths, missed crossings and the proximity of the linear estimate to Hertz | The same scale-free top-hat kernel, a finite-bin comparison and a quantified grid check |
 | Archived Python experiments | Cholesky sampling, first-hit selection, conditional histograms | A memory-bounded state representation, explicit bin edges and independent batch errors |
@@ -20,17 +21,20 @@ The archive contains exploratory code and an unlabelled three-column table. The 
 The photographed notebook writes a crossing density in terms of a survival exponent $\psi$. Reading primes as $S$ derivatives, its working expressions correspond to
 
 ```math
-f=\psi_S e^{-\psi},\qquad
-b_{10}\ \overset{?}{=}\ \frac{2S}{B}
-\left(\frac{\psi_{SS}}{\psi_S}-\psi_S\right),
-\qquad
-b_{20}\ \overset{?}{=}\ b_{10}^2+\frac{2S}{B}\partial_S b_{10}.
+\begin{aligned}
+f&=\psi_S e^{-\psi},\\
+b_{10}&\overset{?}{=}\ \frac{2S}{B} \left(\frac{\psi_{SS}}{\psi_S}-\psi_S\right),\\
+b_{20}&\overset{?}{=}\ b_{10}^2+\frac{2S}{B}\partial_S b_{10}.
+\end{aligned}
 ```
 
 The whiteboard links the survival exponent to an integrated upcrossing rate. Some other symbols there are faint. The two boxes give a useful test of what is held fixed. The thesis's barrier recurrence in equation 6.45 is exact for a rigid shift,
 
 ```math
-b_{n+1}=b_1 b_n-\partial_B b_n,\qquad b_n=(-1)^n \partial_B^n f/f .
+\begin{aligned}
+b_{n+1}&=b_1 b_n-\partial_B b_n,\\
+b_n&=(-1)^n \partial_B^n f/f .
+\end{aligned}
 ```
 
 ### Where the extra terms come from
@@ -38,16 +42,19 @@ b_{n+1}=b_1 b_n-\partial_B b_n,\qquad b_n=(-1)^n \partial_B^n f/f .
 Assume the scale-free constant-barrier continuum problem so that the cumulative first-crossing probability depends only on $S/B^2$. Differentiating with respect to $S$ gives a density **per unit variance** $f=B^{-2}g(S/B^2)$. Its log-variance counterpart is $S f$. The derivative rule for a function of $S/B^2$ alone applies to $Sf$. Applying it to $f$ requires the prefactor.
 
 ```math
-b_1=\frac{2}{B}\big[1+S \partial_S\ln f\big]
-=\frac{2}{B}\left[1+S\left(\frac{\psi_{SS}}{\psi_S}-\psi_S\right)\right].
+\begin{aligned}
+b_1&=\frac{2}{B}\big[1+S \partial_S\ln f\big]\\
+&=\frac{2}{B}\left[1+S\left(\frac{\psi_{SS}}{\psi_S}-\psi_S\right)\right].
+\end{aligned}
 ```
 
 In turn $b_n=B^{-n}h_n(S/B^2)$ has its own explicit power of $B$. The general conversion and the quadratic specialization are
 
 ```math
-b_{n+1}=b_1 b_n+\frac{n b_n+2S \partial_S b_n}{B},
-\qquad
-b_2=b_1^2+\frac{b_1+2S \partial_S b_1}{B}.
+\begin{aligned}
+b_{n+1}&=b_1 b_n+\frac{n b_n+2S \partial_S b_n}{B},\\
+b_2&=b_1^2+\frac{b_1+2S \partial_S b_1}{B}.
+\end{aligned}
 ```
 
 The missing terms under this reading are $2/B$ and $b_1/B$, respectively. Using $\nu=B/\sqrt S$ instead also requires differentiating the explicit powers of $B$. A finite clock, a moving barrier or a non-scale-free spectrum can break this one-variable scaling. The production estimator differentiates a fixed-bin probability directly and needs none of these scaling assumptions.
@@ -61,8 +68,10 @@ For continuous sharp-k walks, $f=B\phi(\nu)S^{-3/2}$. The corrected expressions 
 Write $R=\int_0^S n_+(s) ds$ for the expected number of upward crossings. The Hertz density is $f_{\rm H}=n_+ e^{-R}$. If $b_n^+$ denotes the response of the positive-slope count, direct product differentiation gives
 
 ```math
-b_1^{\rm Htz}=b_1^++R_B,\qquad
-b_2^{\rm Htz}=b_2^++2b_1^+R_B+R_B^2-R_{BB}.
+\begin{aligned}
+b_1^{\rm Htz}&=b_1^++R_B,\\
+b_2^{\rm Htz}&=b_2^++2b_1^+R_B+R_B^2-R_{BB}.
+\end{aligned}
 ```
 
 Here $R_B<0$, reproducing the sign of the thesis's linear subtraction in equation 6.52. The new experiment compares finite bins, so it first differences the cumulative Hertz probability and only then forms ratios. The quadratic effect depends on both derivatives of the survival exponent. Linear agreement alone need not persist.

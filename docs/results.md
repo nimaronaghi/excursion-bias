@@ -8,6 +8,8 @@
 
 ![Linear and quadratic responses across ten bins with estimated precision gains](../results/precision.png)
 
+The panels show dimensionless responses and the ratio of sampled to integrated Monte Carlo errors. Points are finite-bin quantities at geometric centres. [Full caption and vector figures](figures.md) · [Two-barrier results](voids.md)
+
 ## A bin where the approximations disagree
 
 The smooth walk can cross the collapse threshold, fall below it and then cross again. A count of upward transitions gives credit for the return. First passage attributes that walk to its earliest crossing only. Hertz reduces the count by an approximate survival probability. Responses differentiate these history weights as well as the local crossing rate.
@@ -48,7 +50,7 @@ For each model and response, take the square root of the unweighted mean of squa
 
 | Check | Outcome |
 |---|---|
-| Common intercept integrated vs sampled, same residual walks | Standard error reduced by factors of 2.22–2.78 for linear bias and 3.22–5.14 for quadratic bias. The median quadratic factor is 4.18. |
+| Common intercept integrated vs sampled, same residual walks | Standard error reduced by factors of 2.22–2.78 for linear bias and 3.22–5.14 for quadratic bias. The median quadratic factor is 4.18 at $a=0.125$ and 4.82 at $a=0.0625$. [Anchor sensitivity](method.md#what-the-precision-ratio-depends-on). |
 | Paired estimator differences | Largest absolute standardized differences across ten bins are 1.67 for linear bias and 2.36 for quadratic bias. |
 | Fine vs every second node on identical walks | Maximum absolute shifts are 0.000127 and 0.000186 or less, respectively. These are below 0.08 of the corresponding fine-grid Monte Carlo error. |
 | Start moved from 0.125 to 0.0625 with an independent seed | Largest shifts are 1.89 and 2.21 combined standard errors or less. In the highlighted bin this noisier run gives −0.02642 ± 0.02097. |
@@ -59,6 +61,6 @@ The small paired mesh shifts do not bound remaining derivative error. The cumula
 
 ## Relation to recent work
 
-[Musso, Paranjape & Sheth (2012)](https://arxiv.org/abs/1205.3401) already study quadratic bias with correlated steps. [Noorikuhani & Baghram (2026), `3.1](https://arxiv.org/html/2611.24632v1) explain why higher derivatives of sampled multiplicities are hard to resolve. The contribution here is a reproducible combination of a special covariance, exact conditional integration, explicit finite-bin responses and a sign check with monitoring error. The results neither establish priority for these ingredients nor test the full Stratonovich approximation.
+[Musso, Paranjape & Sheth (2012)](https://arxiv.org/abs/1205.3401) already study quadratic bias with correlated steps. [Noorikuhani & Baghram (2026), section 3.1](https://arxiv.org/html/2611.24632v1) explain why higher derivatives of sampled multiplicities are hard to resolve. The contribution here is a reproducible combination of a special covariance, exact conditional integration, explicit finite-bin responses and a sign check with monitoring error. The results neither establish priority for these ingredients nor test the full Stratonovich approximation.
 
 Two natural extensions are to compare a matched pair-correlation closure in these bins and to test a realistic power spectrum against an independent spatial halo catalogue. The two-state sampler and the proof rely on this particular covariance. They would need to be revisited for either a new filter or a new spectrum.

@@ -18,7 +18,7 @@ python -m excursion_bias.legacy
 
 Other supported versions can use `python -m pip install ".[plots,dev]"`. The tests recalculate both summary tables and covariance matrices from the **included batches** in temporary directories. The bounds command should report a quadratic response near −0.08244 and `upper_with_3se` near −0.001179. The legacy command reproduces the conditional histogram calibration.
 
-Regenerate the two PNGs in `results/` with `python -m excursion_bias.figures`. Fonts and rasterization can differ by platform.
+Rebuild the two exit tables with `python -m excursion_bias.void_stats`. Redraw all six PDF and PNG plates with `python -m excursion_bias.figures`. The rendering command regenerates illustrative walks only. It reads the numerical estimates from the included summaries and batches. These default commands overwrite the derived plots and summaries. To keep the archive intact, copy `results` to a fresh location and pass that directory to `excursion_bias.figures` and its `exits` subdirectory to `excursion_bias.void_stats`. Fonts and rasterization can differ by platform. See [figure sources and captions](figures.md) and the [two-barrier replay commands](#two-barrier-runs).
 
 ## Repeat the Monte Carlo runs
 
@@ -64,3 +64,39 @@ The published runs use float64 arithmetic, NumPy PCG64 and spawned streams. Keep
 Run `python -m excursion_bias.simulate --help` to change batch count, size, seed, starting variance, environment, log step or barrier. A smaller starting variance protects against missed early history but increases the variance of the likelihood weights. A very rare bin may require more samples. The solver rejects empty denominators. Check the cumulative deficit and paired resolution columns before interpreting a new run.
 
 The confirmation proof and plots refer to the published settings. Changing the barrier or edges requires recomputing the early-time bound and updating the corresponding figures. The Gaussian window option in `certificate.py` evaluates a count bound only. The production generator implements the real-space top hat for spectral index −2.
+
+## Two-barrier runs
+
+Run these from the repository root in a fresh destination. To use a smaller ensemble for exploration, omit the `--size` and `--batches` flags on the first three commands. For the published comparison, use the full commands. The fixed fine-grid check takes substantially longer.
+
+```bash
+python -m excursion_bias.void_run runs/exits top --size 32768 --batches 128 --workers 4
+python -m excursion_bias.void_run runs/exits early --size 32768 --batches 32 --workers 4
+python -m excursion_bias.void_run runs/exits sharp --size 32768 --batches 64
+python -m excursion_bias.void_stats runs/exits
+python -m excursion_bias.void_confirm runs/exits/check.csv
+python -m excursion_bias.void_bound runs/exits/check.csv
+python -m excursion_bias.path_moments runs/path-moments.csv --workers 4
+python -m excursion_bias.confidence runs
+```
+
+| Run | Seed | Independent paths | Monitoring |
+|---|---:|---:|---|
+| [Top hat](../results/exits/top.json) | 800193 | 4,194,304 | 637 nodes from 0.0625 |
+| [Earlier start](../results/exits/early.json) | 607721 | 1,048,576 | 693 nodes from 0.03125 |
+| [Sharp k](../results/exits/sharp.json) | 435743 | 2,097,152 | 320 Brownian bridge steps from zero |
+| [Independent confirmation](../excursion_bias/void_confirm.py) | 594163 | 2,097,152 | 6,401 geometric nodes from 0.055 |
+
+The final two commands also require the single-wall `runs/confirmation.csv` from the halo replay. They reproduce [individual-path second moments](../results/path-moments.csv) and [joint confidence bounds](confidence.md) from the same random streams. Worker count changes concurrency only. All streams are spawned in batch order. Use `--workers 1` for serial replay. The upper limit for the two-barrier runs is 20. For the first two runs, each interval between reporting edges uses the smallest multiple of four subdivisions keeping $\Delta\ln S\le0.0125$. An exceedance at the first node is included in the first reported bin. The [Brownian bridge error bound](../excursion_bias/bridges.py) concerns the joint event flags. Top-hat monitoring receives a [separate treatment](void-bound.md).
+
+Each compressed CSV stores equal-size batch statistics on bins of width 0.25. Read them with `numpy.genfromtxt(path, names=True, delimiter=",")`. Each `*_hits` entry is a sampled count. Each `*_p`, `*_d1` and `*_d2` is an average integrated weight or its unnormalized derivative, never a ratio. The rows for the four channels share paths within a batch. The fine confirmation CSV stores cumulative weights over the entire interval for collapse and turnaround only.
+
+- [histograms.csv](../results/exits/histograms.csv) stores bin masses. Divide by the bin width for a density. The last column gives Brownian theory or a top-hat integrated estimate when available. Repeat has no top-hat integrated comparator.
+- [responses.csv](../results/exits/responses.csv) stores bin probabilities and normalized responses with estimated errors. The `0,20` rows are cumulative. In `A_vs_B` rows, `p` means the fractional change $p_A/p_B-1$, while `b1` and `b2` give absolute differences. Paired influence functions retain covariance. Zero errors in `sharp_exact` denote analytic values. A ratio with zero estimated denominator is undefined.
+- `halo` and `lower` are one-wall events. `void` uses $d=2.81,c=1.686$. `turn` changes $c$ to 1.06. `eds` changes $d$ to 2.717. `coarse` observes every fourth node of the main two-wall history. `repeat` requires a lower hit, return to zero and new lower hit, with no cloud veto.
+
+The additional `extra_veto` row in each full-horizon comparison contains histories accepted by the collapse rule but lost to turnaround. Its probability and derivatives are paired differences before division.
+
+To redraw **from fresh production runs**, create both the halo and void tables under `runs/` as above, then run `python -m excursion_bias.figures runs`. Captions describe the published settings. The [illustration module](../excursion_bias/display_walks.py) generates separate paths. Figure 1 uses seed 1729, figure 4 uses 3203 and figure 6 uses 778. The chosen path indices appear in [plates.py](../excursion_bias/plates.py).
+
+The PDF note is typeset from [paper/note.tex](../paper/note.tex) with `tectonic paper/note.tex` at the repository root. It uses the six PDF plates and the standard LaTeX packages in the source. The source also resolves figure paths when compiled from the `paper` directory. Tectonic may download fonts or packages on its first invocation. The prose, tables and captions describe the published runs and are maintained separately from the numeric regeneration.
