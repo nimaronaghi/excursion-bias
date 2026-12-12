@@ -27,7 +27,7 @@ The highlighted bin was chosen **after inspecting the initial scan**. A new rand
 
 ## All ten bins
 
-The [main table](../results/main/summary.csv) supplies errors, environmental responses, the sharp-$k$ comparison, numerical diagnostics and the full-precision analytic predictions. Adjacent rows are correlated. Use the [joint covariance](../results/main/covariance.csv) for combinations of bins.
+The [main table](../results/main/summary.csv) supplies errors, environmental responses, the sharp-k comparison, numerical diagnostics and the full-precision analytic predictions. Adjacent rows are correlated. Use the [joint covariance](../results/main/covariance.csv) for combinations of bins.
 
 | Variance interval | First-hit probability | Linear response | Quadratic response | Hertz quadratic |
 |---|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ For each model and response, take the square root of the unweighted mean of squa
 | Fine vs every second node on identical walks | Maximum absolute shifts are 0.000127 and 0.000186 or less, respectively. These are below 0.08 of the corresponding fine-grid Monte Carlo error. |
 | Start moved from 0.125 to 0.0625 with an independent seed | Largest shifts are 1.89 and 2.21 combined standard errors or less. In the highlighted bin this noisier run gives −0.02642 ± 0.02097. |
 | Cumulative hits at $S=20$ | 0.49895 ± 0.00017 on the main grid. The analytic bound on the additional population probability missed by that grid is 0.00160. |
-| Exact finite-dimensional checks | Dense Cholesky whitening, two-node Gaussian quadrature, sharp-$k$ reflection and barrier perturbations are in [the test suite](../tests). |
+| Exact finite-dimensional checks | Dense Cholesky whitening, two-node Gaussian quadrature, sharp-k reflection and barrier perturbations are in [the test suite](../tests). |
 
 The small paired mesh shifts do not bound remaining derivative error. The cumulative probability bound is also not a derivative bound. That is why the selected bin has a separate calculation. No table is normalized to discard walks that have yet to cross.
 

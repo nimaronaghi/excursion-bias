@@ -23,25 +23,25 @@ Run `python -m excursion_bias.bounds` for the unrounded calculation. The determi
 
 At each endpoint $s$, compare continuous and discrete monitoring over $[a,s]$, with $a=1/8$ and the starting height included in both hit events. Count upward crossings **after** the starting node. Let $M$ indicate a continuous hit but no sampled hit, and let $L$ be the continuous upcrossing count minus the sampled upcrossing count. Each upward transition at sample times requires a distinct intervening crossing. Therefore
 
-$$
+```math
 0\le M\le L,\qquad D(B)=\mathbb E L.
-$$
+```
 
 The process has continuously differentiable paths away from zero and bounded one-point densities on each compact positive interval. Tangencies at a specified level have probability zero by [Bulinskaya's lemma, theorem 1.1 in Kratz (2006)](https://doi.org/10.1214/154957806000000087). Endpoint equality also has zero probability. A path starting above threshold is already counted by both hit events.
 
 The [state decomposition](method.md) holds on the continuous interval. Its common intercept is $A=\sqrt v Z$ with $v=5a/6$ and $Z$ standard normal independent of the residual process. Changing $B$ to $B+h$ is equivalent to weighting the process at $B$ by $\exp(-hZ/\sqrt v-h^2/(2v))$. Apply this to both $M$ and $L$. For the unbounded count, finite expected counts at $B\pm\eta$ supply exponential domination in a neighborhood of $B$. Thus
 
-$$
+```math
 \partial_B^2 \mathbb E M = v^{-1}\mathbb E[(Z^2-1)M],
 \qquad
 \mathbb E[Z^2 L]/v = D/v+D''.
-$$
+```
 
 Bounding the negative and positive pieces separately gives
 
-$$
+```math
 -\frac{D}{v}\le \partial_B^2\mathbb E M\le \frac{D}{v}+D''.
-$$
+```
 
 We have used the nonnegative **random count deficit** before differentiation. An inequality between two probabilities alone would not imply this result. The bin probability is the right cumulative probability minus the left. Its upper correction uses the upper bound at 1.5 and the negative of the lower bound at 1.
 
@@ -51,10 +51,10 @@ Let $R(s)$ be the continuous mean number of upcrossings since zero, given in the
 
 For a pair $s_i<s_j$, use $h=B/\sqrt{s_i}$, $k=B/\sqrt{s_j}$, correlation $\rho$, $d=\sqrt{1-\rho^2}$, $\ell=(k/h-\rho)/d$ and $r=(h/k-\rho)/d$. The pair probability is $\Phi(h)-\Phi_2(h,k;\rho)$. Its second derivative is
 
-$$
+```math
 \frac{\phi(h)}{s_i}[-h\Phi(-\ell h)-\ell\phi(\ell h)]
 +\frac{\phi(k)}{s_j}[k\Phi(rk)-r\phi(rk)] .
-$$
+```
 
 Subtract the sum of these derivatives from $R''(s)-R''(a)$, with both derivatives taken in $B$. The code evaluates the arguments using a factored covariance to avoid cancellation. [Tests](../tests/test_bounds.py) compare this expression with fourth-order central differences of the count deficit on independent meshes.
 
@@ -66,9 +66,9 @@ For an event of probability at most $q$, the largest possible second score integ
 
 For the remaining terms put $u=2t\le a/4$. The Rice expression gives $R(u)\le\exp[-B^2/(2u)]$ here. Indeed if $\nu=B/\sqrt u$, the Gaussian wedge is bounded by $\Phi(-\nu)$, and $E_1(x)\le e^{-x}/x$ gives an overall prefactor bounded by
 
-$$
+```math
 \frac{1}{\sqrt{2\pi}\nu}+\frac{5\sqrt5}{12\pi\nu^2}<1 .
-$$
+```
 
 Cauchy–Schwarz and $\mathbb E[(Z^2-1)^2]=2$ bound both endpoints together by $2\sqrt{2}\exp[-B^2/(4u)]/v_t$. Each halving multiplies this by at most $2\exp[-B^2/(4u)]$, so a geometric series covers the infinite tail. The exponential decay also bounds the first and second derivative series locally uniformly for positive $B$, justifying the passage to monitoring from zero.
 

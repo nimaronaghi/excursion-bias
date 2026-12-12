@@ -14,7 +14,7 @@ This is a controlled result for a Gaussian field, a real-space top hat, $P(k)\pr
 ## How it works
 
 - **Simulate the correlated process.** An exact [two-variable update](excursion_bias/walks.py) replaces a dense covariance factorization for this spectrum. Work per trajectory grows linearly with the number of samples.
-- **Differentiate analytically.** Integrating a [shared Gaussian component](excursion_bias/estimators.py) gives both response orders from running maxima. Across ten bins, the median standard error for quadratic bias improved by a factor of **4.18** relative to sampling that component.
+- **Differentiate analytically.** Integrating a [shared Gaussian component](excursion_bias/estimators.py) gives both response orders from running maxima. The sampled estimator's standard error was **4.18 times** the integrated estimator's error for quadratic bias, taking the median ratio across ten bins.
 - **Check the result.** The [tests](tests) use dense Cholesky whitening, independent Gaussian quadrature, analytic limits and full regeneration of the reported tables from batch data.
 
 ## Run it

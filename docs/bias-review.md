@@ -17,28 +17,28 @@ Write $\delta(s)$ for the linearly extrapolated density contrast at one Lagrangi
 
 The first three are accessible to one-point trajectory simulations. The last requires a spatial field or a physical argument connecting its long modes to abundance responses. [Schmidt, Jeong & Desjacques (2013)](https://arxiv.org/abs/1212.0868) explain why response coefficients can be independent of an arbitrary coarse-graining scale even when coefficients fitted to a smoothed field vary with that scale. [Desjacques, Jeong & Schmidt (2018), §§3 and 5](https://arxiv.org/abs/1611.09787) place these definitions in the broader expansion for galaxy bias.
 
-### The sharp-$k$ reference
+### The sharp-k reference
 
 [Kaiser (1984)](https://ntrs.nasa.gov/citations/19850028648) showed how rare regions of a Gaussian field can cluster strongly. [Bond et al. (1991)](https://ntrs.nasa.gov/citations/19910069579) supplied the first-crossing construction that assigns a scale to patches exceeding a threshold on several scales. [Mo & White (1996)](https://arxiv.org/abs/astro-ph/9512127) related the conditional initial abundance to the clustering of evolved haloes. The distinction between a threshold exceedance, a first crossing and a final halo enters before any numerical approximation.
 
 For this chapter the uniform Lagrangian coefficients are
 
-$$
+```math
 b_n^{\rm L} = \frac{1}{p}
 \left.\frac{d^n}{d\Delta^n}\Pr[F(\delta+\Delta)]\right|_{\Delta=0}
 = \frac{(-1)^n}{p}\frac{d^n p}{dB^n}
-$$
+```
 
 for a constant barrier translated rigidly at fixed variance grid and bin edges. At second order this gives $p''/p$. Differentiating $\ln p$ twice instead yields $b_2^{\rm L}-(b_1^{\rm L})^2$.
 
 For Brownian walks monitored continuously from zero, the first-crossing density is $f(s)=B\exp[-B^2/(2s)]/\sqrt{2\pi s^3}$ for $B>0$. Differentiating at fixed $s$ with $\nu=B/\sqrt{s}$ gives
 
-$$
+```math
 b_1^{\rm L}(s)=\frac{\nu^2-1}{B},
 \qquad b_2^{\rm L}(s)=\frac{\nu^4-3\nu^2}{B^2}.
-$$
+```
 
-For a finite interval $I$ the corresponding answer is $\int_I f b_n^{\rm L}\,ds/\int_I f\,ds$. Evaluating at the midpoint can shift a zero crossing, especially for $b_2$. Discrete monitoring adds another error because it can miss crossings between nodes. Under the usual linear conversion for conserved, comoving tracers the Eulerian coefficient is $1+b_1^{\rm L}$. A quadratic Eulerian coefficient requires additional evolution terms.
+For a finite interval $I$ the corresponding answer is $\int_I f b_n^{\rm L} ds/\int_I f ds$. Evaluating at the midpoint can shift a zero crossing, especially for $b_2$. Discrete monitoring adds another error because it can miss crossings between nodes. Under the usual linear conversion for conserved, comoving tracers the Eulerian coefficient is $1+b_1^{\rm L}$. A quadratic Eulerian coefficient requires additional evolution terms.
 
 [Sheth & Tormen (1999)](https://arxiv.org/abs/astro-ph/9901122) demonstrated the usefulness of inferring large-scale bias from a fitted abundance. [Sheth, Mo & Tormen (2001)](https://arxiv.org/abs/astro-ph/9907024) connected an effective moving barrier to ellipsoidal collapse. For a barrier $B(s,\delta_c)$, differentiating the parameter $\delta_c$ changes the barrier by $\partial B/\partial\delta_c$ at each $s$. A uniform environmental shift changes its effective height by the same amount everywhere. A comparison must specify which of these experiments is intended.
 
@@ -46,32 +46,32 @@ For a finite interval $I$ the corresponding answer is $\int_I f b_n^{\rm L}\,ds/
 
 Let the monitored vector be $X_i=\delta(s_i)$ with covariance $C$, and let $c_i=\langle X_i D\rangle$. For a jointly Gaussian field,
 
-$$
+```math
 X\mid D=d \sim \mathcal N\left(\frac{c}{a}d,\ C-\frac{cc^\top}{a}\right).
-$$
+```
 
-This formula holds even when a monitored coordinate equals $D$, in which case the conditional law is singular. The conditional mean follows a profile in variance and the conditional scatter changes. Moreover, $F$ excludes any earlier crossing. Conditioning on $D=d$, requiring survival to $a$, and requiring a first hit at $a$ define three different ensembles. [Musso & Sheth (2014), §§4.1–4.2](https://arxiv.org/pdf/1401.8177) spell out the difference between environment and progenitor calculations. [De Simone, Maggiore & Riotto (2011)](https://arxiv.org/abs/1102.0046) treat generic barriers and two-barrier probabilities, with most of their Gaussian calculations using sharp-$k$ filtering.
+This formula holds even when a monitored coordinate equals $D$, in which case the conditional law is singular. The conditional mean follows a profile in variance and the conditional scatter changes. Moreover, $F$ excludes any earlier crossing. Conditioning on $D=d$, requiring survival to $a$, and requiring a first hit at $a$ define three different ensembles. [Musso & Sheth (2014), §§4.1–4.2](https://arxiv.org/pdf/1401.8177) spell out the difference between environment and progenitor calculations. [De Simone, Maggiore & Riotto (2011)](https://arxiv.org/abs/1102.0046) treat generic barriers and two-barrier probabilities, with most of their Gaussian calculations using sharp-k filtering.
 
 There is a useful exact reformulation of environmental measurements. Use probabilists' Hermite polynomials, $H_1(x)=x$ and $H_2(x)=x^2-1$. Then
 
-$$
-b_n^{\rm H}(a) = a^{-n/2}\,\mathbb E[H_n(D/\sqrt a)\mid F].
-$$
+```math
+b_n^{\rm H}(a) = a^{-n/2} \mathbb E[H_n(D/\sqrt a)\mid F].
+```
 
 For example, $b_1^{\rm H}=\mathbb E[D\mid F]/a$ and $b_2^{\rm H}=(\mathbb E[D^2\mid F]-a)/a^2$. These are moments of the selected environments. To interpret them, tilt the entire joint Gaussian by $\exp(tD/a-t^2/(2a))$. Completing the square shifts $X$ by $tc/a$ and leaves its covariance unchanged. Thus
 
-$$
+```math
 \mathbb E[\mathbf 1_F(X)\exp(tD/a-t^2/(2a))]
 =\Pr[F(X+t c/a)] .
-$$
+```
 
-The $n$th derivative at zero divided by $p$ gives precisely $b_n^{\rm H}$. **The environmental estimator measures a response in direction $c/a$.** Even for an event with a discontinuous indicator, the derivation differentiates a Gaussian weight. It does not differentiate a sampled crossing index. By contrast, differentiating $\Pr(F\mid D=d)$ at zero retains the reduced conditional covariance. For a nonlinear selection the two operations generally disagree at finite $a$.
+The derivative of order $n$ at zero divided by $p$ gives precisely $b_n^{\rm H}$. **The environmental estimator measures a response in direction $c/a$.** Even for an event with a discontinuous indicator, the derivation differentiates a Gaussian weight. It does not differentiate a sampled crossing index. By contrast, differentiating $\Pr(F\mid D=d)$ at zero retains the reduced conditional covariance. For a nonlinear selection the two operations generally disagree at finite $a$.
 
 This argument connects the Hermite construction of [Musso, Paranjape & Sheth (2012), §§2.3 and 3.5, Appendix B](https://arxiv.org/pdf/1205.3401) to the shifted environment distribution of [Stücker et al. (2025), equations 11–14 and Appendix A](https://arxiv.org/pdf/2405.01950). The latter explicitly discuss the filter-dependent rescaling and the effect of correlated spatial derivatives. In the expressions above the baseline is the unconditioned Gaussian measure, with survival enforced inside $F$. A histogram preselected on survival has a different normalization.
 
 ### Window geometry at spectral index $-2$
 
-For $P(k)\propto k^{-2}$, $s(R)\propto R^{-1}$ for each of these filters. With $r=a/s\leq1$ and $\epsilon_\times=2\,\partial\ln C(s,a)/\partial\ln s$ at fixed $a$, the profiles for matching environmental and walk filters are
+For $P(k)\propto k^{-2}$, $s(R)\propto R^{-1}$ for each of these filters. With $r=a/s\leq1$ and $\epsilon_\times=2 \partial\ln C(s,a)/\partial\ln s$ at fixed $a$, the profiles for matching environmental and walk filters are
 
 | Window | $C(s,a)/a$ | $\epsilon_\times$ for $s>a$ | Limit of $C(s,a)/a$ as $r\to0$ |
 |---|---|---|---|
@@ -89,16 +89,16 @@ On a fixed positive grid, sending $a$ below every node and then to zero makes ea
 
 **Counting positive slopes.** [Musso & Sheth (2012)](https://arxiv.org/abs/1201.3876) approximate first crossings using the joint density of height and slope $v=d\delta/ds$. For a differentiable barrier and sufficiently smooth walks the upcrossing intensity is
 
-$$
-f_{\rm up}(s)=\int_{B'(s)}^\infty (v-B'(s))\,p_{\delta,v}(B(s),v)\,dv.
-$$
+```math
+f_{\rm up}(s)=\int_{B'(s)}^\infty (v-B'(s)) p_{\delta,v}(B(s),v) dv.
+```
 
 This counts every upward crossing. It is especially useful when prior crossings are rare. The Brownian reference lacks a finite ordinary slope. Conditioning the height and slope jointly leads to the widely used two-term linear form
 
-$$
+```math
 b_1^{\rm H}(a,s)\simeq\frac{C(s,a)}a
 \left[b_{10}(s)+\epsilon_\times(a,s)b_{11}(s)\right].
-$$
+```
 
 [Musso, Paranjape & Sheth (2012), equations 28 and 37–41, figures 2–6](https://arxiv.org/pdf/1205.3401) test conditional crossings and both linear and quadratic bias for Gaussian-filtered $k^{-1.2}$ walks. Their comparisons show departures at large $s$ and for conditioning near the barrier. The slope term has a Fourier interpretation because differentiating a Gaussian window with respect to radius introduces a factor of $k^2$. This mechanism is distinct from the large-scale effect of primordial non-Gaussianity. A first-hit condition can also depend on the trajectory well before the final height and slope.
 
@@ -112,10 +112,10 @@ The following algebra combines the covariance and Gaussian response identities a
 
 If $a\leq\min_i s_i$, every monitored coordinate has the top-hat profile in the table. Therefore
 
-$$
+```math
 b_1^{\rm H}(a)=\frac54 b_1^{\rm L}
--\frac{a^2}{4}\,\mathcal R\!\left((s_i^{-2})_i\right).
-$$
+-\frac{a^2}{4} \mathcal R\left((s_i^{-2})_i\right).
+```
 
 The intercept of a line in $a^2$ is $5b_1^{\rm L}/4$ **for any fixed bin**. The quadratic response is a polynomial of degree at most two in $a^2$, by bilinearity of the second derivative. This is a special property of this kernel on this domain. It explains why agreement with a two-term linear fit alone cannot establish that selection depended only on the final height and slope. The [method](method.md) exploits a common Gaussian component of the monitored heights.
 
@@ -124,21 +124,21 @@ The intercept of a line in $a^2$ is $5b_1^{\rm L}/4$ **for any fixed bin**. The 
 
 For this same kernel let $Z_a=6\delta(a)/(5a)-2\delta'(a)/5$. Differentiating the covariance with respect to $a$ gives
 
-$$
+```math
 q_a(s)=\mathbb E[Z_a\delta(s)]=
 \begin{cases}
 (3s/a-(s/a)^3)/2, & s<a,\\
 1, & s\ge a.
 \end{cases}
-$$
+```
 
 Its variance is $6/(5a)$. Gaussian tilting now gives $\mathbb E[Z_a\mid F]=\mathcal R(q_a)$. If the first eligible hit node is at or after $a$, raising a single node with $s_i<a$ can only disqualify a path. The magnitude of its probability derivative is at most the marginal Gaussian density at $B$, obtained by integrating over the remaining coordinates at that boundary. With $\phi$ the standard normal density,
 
-$$
+```math
 0\leq\mathbb E[Z_a\mid F]-b_1^{\rm L}
 \leq \frac{1}{p}\sum_{s_i<a}
 \left(1-q_a(s_i)\right)\frac{\phi(B/\sqrt{s_i})}{\sqrt{s_i}}.
-$$
+```
 
 This bound applies only to the projected variable $Z_a$ on a fixed grid with first hits assigned at nodes. It can be loose for fine grids and rare bins. Crossings missed between samples require a separate convergence test.
 
@@ -178,7 +178,7 @@ A separate-universe calculation includes the altered growth and expansion of a r
 1. **Separate history from geometry.** Use one ensemble to compare the top-hat intercept above with a direct response. Move the environmental variance past the first monitored node, keeping bin edges fixed. Test the one-sided bound with paired uncertainties.
 2. **Separate recrossings from derivative noise.** At fixed barrier and filter, compare first-hit and all-upcrossing responses on identical paths. Compare bin-integrated Hertz and Stratonovich derivatives to those same bins. Repeat at finer resolution before attributing a discrepancy to the approximation.
 3. **Separate window choice from halo selection.** At common peak height, replace the exact top-hat covariance by the Gaussian covariance, then by a measured protohalo filter. Introduce peak or shear selection as a separate change. Only the last steps require a spatial or multivariate model.
-4. **Test physical calibration.** For a specified cosmology, halo finder, epoch and mass definition, compare a blind prediction with a separate-universe response and a low-$k$ cross-spectrum. Report the Lagrangian-to-Eulerian mapping and retain cross-bin covariance.
+4. **Test physical calibration.** For a specified cosmology, halo finder, epoch and mass definition, compare a blind prediction with a separate-universe response and a low-wavenumber cross-spectrum. Report the Lagrangian-to-Eulerian mapping and retain cross-bin covariance.
 
 ### Scope of the review
 
