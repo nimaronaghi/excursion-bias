@@ -59,15 +59,15 @@ We also sampled the Gaussian offset explicitly. For the first offset of each res
 
 ## Reproduction
 
-Run these commands from a source checkout with plotting dependencies installed. The first three read the archive. The plot flag rebuilds the supplemental figure.
+From the [repository root](reproduce.md#install-and-verify), inspect the archived measurements without changing any files.
 
 ```bash
-python -m validation.diagnostic_report --plot
+python -m validation.diagnostic_report
 python -m validation.stride_validate --report results/validation/stride.csv
 python -m validation.stride_validate --followup --report results/validation/stride-followup.csv
 ```
 
-Use fresh destinations to regenerate the samples.
+To redraw the supplemental figure, [render it in a copy of the archive](reproduce.md#rebuild-the-tables-and-figures). To regenerate the samples themselves, use fresh destinations.
 
 ```bash
 python -m validation.diagnostics runs/diagnostics --workers 4

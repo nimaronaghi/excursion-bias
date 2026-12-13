@@ -1,6 +1,6 @@
 # First crossings, recrossings and the sign of quadratic bias
 
-[Methods](method.md) · [Error analysis](curvature.md) · [Data and reproduction](reproduce.md) · [Bias recurrence](notebook.md)
+[Methods](method.md) · [Error analysis](curvature.md) · [Recompute the highlighted bin](reproduce.md#recompute-the-halo-example) · [Bias recurrence](notebook.md)
 
 We measure how a uniform background density shift changes the first-crossing probability across ten variance bins. The Hertz survival approximation cuts the root-mean-square error in linear bias from 0.1483 to 0.0715 relative to counting all upcrossings. At quadratic order the two approximations predict opposite signs in $1<S\le1.5$. We find a negative response in that bin, substantially smaller in magnitude than Hertz predicts.
 
@@ -23,7 +23,9 @@ The barrier is $B=1.686$ and $P(k)\propto k^{-2}$. The table gives the mass or e
 
 Counting every upcrossing changes the expected number by only about 4.3% relative to the main first-hit probability. Yet its curvature has the opposite sign. The difference illustrates why agreement in abundance does not establish accuracy for higher derivatives. The main run also gives $b_1^{\rm H}=1.17949$ and $b_2^{\rm H}=-0.11678$ for the environmental Hermite measurement at $S_0=0.004$. Comparing these directly to a uniform response would introduce a further window factor.
 
-The highlighted bin was chosen **after inspecting the initial scan**. A new random stream, linear mesh and single-bin analysis tested it independently. The [curvature bound](curvature.md) includes early history and crossings between observations. Adding those upper allowances and three estimated sampling errors to the follow-up's unnormalized curvature gives about **−0.00118**. This check concerns the sign in this bin. No general sign theorem or simultaneous interval for the full curve is implied.
+The highlighted bin was chosen **after inspecting the initial scan**. A new random stream, linear mesh and single-bin analysis tested it independently. The [curvature bound](curvature.md) includes early history and crossings between observations. Adding those upper allowances and three estimated sampling errors to the follow-up's unnormalized curvature gives about **−0.00118**.
+
+A [later replication](replication.md) with a different state update and fresh paths gave −0.08673 ± 0.00802. Its simultaneous intervals apply only to this bin and two fixed void measurements.
 
 ## All ten bins
 
