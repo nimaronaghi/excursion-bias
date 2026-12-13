@@ -1,33 +1,108 @@
 # Reproduce the experiment
 
-[Study results](results.md) · [Source code](../excursion_bias) · [Batch data](../results) · [Mathematics](method.md)
+[Overview](../README.md) · [Halo results](results.md) · [Void results](voids.md) · [Replication](replication.md)
 
-Run commands from the repository root. A CPU and a Python environment are sufficient. The simulations use no external catalogues, credentials or network connections.
+You can [recompute the halo example](#recompute-the-halo-example) or [rebuild the tables and figures](#rebuild-the-tables-and-figures) from the saved batches. To generate new paths, see the [full halo](#repeat-the-monte-carlo-runs) and [two-barrier](#two-barrier-runs) runs. The simulations run on a CPU and use no external catalogues.
 
 ## Install and verify
 
-Use an active virtual environment. For an environment close to the published one, use CPython 3.12 and the included numerical package versions.
+Use Python 3.11 or later. Run the calculations from the repository root. The [validation tools](../validation) and [saved results](../results) live in the checkout, outside the installed Python package.
 
 ```bash
-python -m pip install -r requirements-replay.txt
-python -m pip install --no-deps .
-python -m unittest discover -s tests -v
-python -m excursion_bias.bounds
-python -m excursion_bias.legacy
+git clone https://github.com/nimaronaghi/excursion-bias.git
+cd excursion-bias
+python -m venv .venv
 ```
 
-Other supported versions can use `python -m pip install ".[plots,dev]"`. The tests recalculate both summary tables and covariance matrices from the **included batches** in temporary directories. The bounds command should report a quadratic response near −0.08244 and `upper_with_3se` near −0.001179. The legacy command reproduces the conditional histogram calibration.
+Activate the environment with `source .venv/bin/activate` in Bash or `.\.venv\Scripts\Activate.ps1` in PowerShell.
 
-Rebuild the two exit tables with `python -m excursion_bias.void_stats`. Regenerate the PDF and PNG figures with `python -m excursion_bias.figures`. The rendering command regenerates illustrative walks only. It reads the numerical estimates from the included summaries and batches. These default commands overwrite the derived plots and summaries. To keep the archive intact, copy `results` to a fresh location and pass that directory to `excursion_bias.figures` and its `exits` subdirectory to `excursion_bias.void_stats`. Fonts and rasterization can differ by platform. See [figure sources and captions](figures.md) and the [two-barrier replay commands](#two-barrier-runs).
+For the [recorded numerical and plotting versions](../requirements-replay.txt), use CPython 3.12 and run `python -m pip install -r requirements-replay.txt .`. On other supported Python versions, use `python -m pip install ".[plots]"`. For the calculations alone, `python -m pip install .` is enough.
 
-## Independent checks
+```bash
+python -m validation.verify
+python -m unittest discover -s tests -v
+```
 
-Run `python -m validation.verify` at the repository root to verify the [numerical archive](../validation/checksums.sha256). The checker normalizes line endings and hashes uncompressed data. A match establishes file identity within this convention. A different numeric library may produce scientifically equivalent results with different hashes. The workflow regenerates all six summary and covariance tables in a clean directory from the archived batches. It then runs `python -m validation.compare runs/replay` to compare labels, counts, shapes and floating-point values against the archive.
+The first command needs only the standard library. It should print `Matched 28 numerical files`. It compares the [SHA-256 checksums](../validation/checksums.sha256) of the uncompressed CSV and JSON files after normalizing line endings. The [tests](../tests) also check the numerical methods and regenerate tables in temporary directories.
 
-- [Dense covariance experiment](dense.md) uses fresh Philox draws, Cholesky factorization and finite differences on a coarser grid.
-- [Normalized bias intervals](ratio-bounds.md) include uncertainty in the denominator as well as missed crossings.
-- [Replication protocol](replication.md) fixes new streams and the decision rule before simulation on the confirmation grids.
-- [Exploratory checks](diagnostics.md) extend the horizon to 40, narrow the halo bins and repeat the Brownian and dense controls.
+## Recompute the halo example
+
+The [main run](../results/main/run.json) records the same paths at three resolutions. Select `stride == 1` for the finest grid and keep the 256 batch rows for $1 < S \le 1.5$. Run this in Python from the repository root.
+
+```python
+import numpy as np
+from excursion_bias.analyze import ratio
+from excursion_bias.theory import predictions
+
+data = np.genfromtxt("results/main/batches.csv", names=True, delimiter=",")
+rows = data[(data["stride"] == 1) & (data["lo"] == 1) & (data["hi"] == 1.5)]
+p = rows["p"].mean()
+first = ratio(rows["d2"], rows["p"])
+count, _, rice = predictions([1, 1.5], 1.686, "upcrossing")
+
+print(f"First hit       p = {p:.6f}   b2 = {first.value:+.5f}   SE = {first.se:.5f}")
+print(f"All upcrossings   = {count[0]:.6f}   b2 = {rice[0]:+.5f}")
+print(f"Relative increase = {count[0] / p - 1:.1%}")
+```
+
+```text
+First hit       p = 0.044945   b2 = -0.07475   SE = 0.00629
+All upcrossings   = 0.046858   b2 = +0.14618
+Relative increase = 4.3%
+```
+
+Each batch contains the same number of paths. [`ratio`](../excursion_bias/analyze.py) divides the mean curvature (`d2`) by the mean probability (`p`) and uses their joint variation across batches for the standard error. [`predictions`](../excursion_bias/theory.py) gives the analytic expected count per path over the same interval, including repeat crossings. Compare these values with the [summary row](../results/main/summary.csv) and the [figure](figures.md#2-quadratic-halo-response).
+
+## Check the independent runs
+
+These commands read different samples. The first two check the sign of the quadratic halo response on other grids. The last one calculates the joint intervals in the [README](../README.md).
+
+```bash
+python -m excursion_bias.bounds
+python -m validation.dense --report results/validation/dense.csv
+python -m excursion_bias.ratio_bounds results/replication
+```
+
+| Calculation | What to look for |
+|---|---|
+| [Original confirmation](curvature.md) | `b2` near −0.08244. `upper_with_3se` near −0.001179 includes missed crossings and three estimated standard errors on the unnormalized curvature. |
+| [Dense covariance experiment](dense.md) | The halo row gives `b2_five` near −0.08450 from finite differences. `--report` reads the saved probabilities. |
+| [Fixed replication](replication.md) | For `halo`, `void` and `turn`, divide `curvature` by `p` for the grid estimate. `b2_lower` and `b2_upper` give the interval for continuous monitoring. |
+
+Omitting `results/replication` from the last command selects the [original confirmation samples](ratio-bounds.md). For the historical histogram calibration use `python -m excursion_bias.legacy`. The [diagnostics](diagnostics.md) cover changes to bin width, horizon, resolution and random seed.
+
+## Rebuild the tables and figures
+
+The [continuous integration workflow](../.github/workflows/checks.yml) rebuilds six tables from the archived inputs. Run this in Python to copy the inputs without the six tables or the plots. `copytree` creates `runs/replay` and stops if it already exists.
+
+```python
+from shutil import copytree, ignore_patterns
+
+skip = ignore_patterns(
+    "*.pdf", "*.png", "summary.csv", "covariance.csv", "responses.csv", "histograms.csv"
+)
+copytree("results", "runs/replay", ignore=skip)
+```
+
+Back in the shell, rebuild both halo summaries, both covariance matrices and the two exit tables.
+
+```bash
+python -m excursion_bias.analyze runs/replay/main
+python -m excursion_bias.analyze runs/replay/early
+python -m excursion_bias.void_stats runs/replay/exits
+python -m validation.compare runs/replay
+```
+
+Expect `Matched 6 regenerated tables`. The [comparison](../validation/compare.py) checks labels and counts exactly and allows for floating-point roundoff in the estimates.
+
+With the plotting dependencies installed, render the [six paper figures](figures.md) and the [supplemental scan](diagnostics.md) as PNG and PDF files.
+
+```bash
+python -m excursion_bias.figures runs/replay
+python -m validation.diagnostic_report runs/replay --plot
+```
+
+The first command generates the illustrative walks separately from the numerical estimates. The second writes `horizons.png` and `horizons.pdf` under `runs/replay/diagnostics/`. Fonts and rasterization can vary by platform. Keep the directory arguments on both commands and on `void_stats` above. Their defaults overwrite files in `results/`.
 
 ## Repeat the Monte Carlo runs
 
@@ -41,7 +116,7 @@ python -m excursion_bias.analyze runs/early
 python -m excursion_bias.confirm runs/confirmation.csv
 ```
 
-To evaluate the fresh follow-up table use
+Evaluate the new confirmation table in Python.
 
 ```python
 from pathlib import Path
@@ -58,7 +133,7 @@ print(report(Path("runs/confirmation.csv")))
 
 All runs use $B=1.686$. The first two use environmental variance 0.004. The logarithmic mesh includes every bin boundary. The number of intervals between successive output edges is the smallest multiple of four keeping $\Delta\ln S\le0.01$. Subsampling every second and fourth point produces paired resolution checks. These are the same paths and do not increase the independent draw count. The confirmation uses 128 batches of 32,768 with the settings in `confirm.py`.
 
-The original production runs use float64 arithmetic, NumPy PCG64 and spawned streams. The independent simulations in `validation/` use Philox. Keep batch size, seed, library versions and mesh unchanged for numerical replay. Small differences can arise from floating-point libraries. Use tolerances when comparing tables. The README demo uses four batches of 2,048 paths (8,192 paths). It illustrates the interface and is much noisier than the main run. The default simulator settings use eight batches of 4,096.
+The original production runs use float64 arithmetic, NumPy PCG64 and spawned streams. The dense checks and replication in [`validation/`](../validation) use Philox. Keep batch size, seed, library versions and mesh unchanged for numerical replay. Small differences can arise from floating-point libraries. Use tolerances when comparing tables. The [README demo](../README.md#quick-start) uses four batches of 2,048 paths. The default simulator settings use eight batches of 4,096.
 
 ## Data dictionary
 
@@ -76,7 +151,7 @@ The confirmation proof and plots refer to the published settings. Changing the b
 
 ## Two-barrier runs
 
-Run these from the repository root in a fresh destination. To use a smaller ensemble for exploration, omit the `--size` and `--batches` flags on the first three commands. For the published comparison, use the full commands. The fixed fine-grid check takes substantially longer.
+For a smaller experiment, omit `--size` and `--batches` on the first three commands and stop after `void_stats`. The remaining commands use the full confirmation samples. The final `confidence` command also needs `runs/confirmation.csv` from the [halo run](#repeat-the-monte-carlo-runs).
 
 ```bash
 python -m excursion_bias.void_run runs/exits top --size 32768 --batches 128 --workers 4
@@ -108,4 +183,6 @@ The additional `extra_veto` row in each full-horizon comparison contains histori
 
 To redraw **from fresh production runs**, create both the halo and void tables under `runs/` as above, then run `python -m excursion_bias.figures runs`. Captions describe the published settings. The [illustration module](../excursion_bias/display_walks.py) generates separate paths. Figure 1 uses seed 1729, figure 4 uses 3203 and figure 6 uses 778. The chosen path indices appear in [plates.py](../excursion_bias/plates.py).
 
-The PDF note is typeset from [paper/note.tex](../paper/note.tex) with `tectonic paper/note.tex` at the repository root. It uses the six PDF plates and the standard LaTeX packages in the source. The source also resolves figure paths when compiled from the `paper` directory. Tectonic may download fonts or packages on its first invocation. The prose, tables and captions describe the published runs and are maintained separately from the numeric regeneration.
+## Build the research note
+
+The [PDF note](../paper/note.pdf) is typeset from [paper/note.tex](../paper/note.tex) with `tectonic paper/note.tex` at the repository root. It uses the six PDF plates and the standard LaTeX packages in the source. The source also resolves figure paths when compiled from the `paper` directory. Tectonic may download fonts or packages on its first invocation. The prose, tables and captions describe the published runs and are maintained separately from the numeric regeneration.
