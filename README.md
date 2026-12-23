@@ -1,6 +1,6 @@
 # Excursion Bias
 
-Excursion Bias is a computational cosmology project in Python. It uses Monte Carlo simulations to measure how the predicted abundance of dark matter haloes and cosmic voids responds to a change in background density. This response is called *bias*.
+Excursion Bias is a Python study of stochastic processes in cosmology. It uses Monte Carlo simulations to measure how a change in background density affects the predicted abundance of dark matter haloes and cosmic voids. This response is called *bias*.
 
 The same region can meet the criterion for collapse at several scales. How much does it matter if the model counts it more than once? In one interval, including repeat crossings raises the expected count by **4.3%** and reverses the sign of **quadratic bias**, the curvature of the response.
 
@@ -34,7 +34,9 @@ The [interval calculation](docs/ratio-bounds.md#a-separate-95-family) accounts f
 
 ## How the simulation works
 
-For a spherical top hat in real space and a power spectrum $P(k)\propto k^{-2}$, the [Python sampler](excursion_bias/walks.py) updates two variables per path at each scale. This gives the exact covariance at the grid points without storing entire trajectories.
+With a sharp Fourier cutoff, the density contrast in a Gaussian field follows [Brownian motion](excursion_bias/bridges.py) as the variance $S$ increases. This process is Markovian, so the current value alone determines the distribution at the next scale.
+
+With a real-space spherical top hat and a power spectrum $P(k)\propto k^{-2}$, the density contrast is non-Markovian. For this spectrum, the [sampler](excursion_bias/walks.py) needs just one more variable, the slope of the path. Tracking both quantities gives the exact covariance at the grid points without storing entire trajectories.
 
 The [halo](excursion_bias/estimators.py) and [void](excursion_bias/exits.py) estimators use **conditional Monte Carlo**. A single Gaussian offset shifts every point on a path equally. Integrating over it analytically gives the crossing probability $p(\Delta)$ and its derivatives under a uniform density shift $\Delta$. The quadratic bias is $b_2^{\rm L}=p''(0)/p(0)$. In the main run, integrating the offset reduced the standard error of quadratic bias by a [median factor of 4.18](docs/method.md#what-the-precision-ratio-depends-on) across ten bins compared with sampling it.
 
